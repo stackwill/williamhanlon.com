@@ -56,6 +56,7 @@ export const siteData = {
   contact: {
     email: "willliamjhanlon@icloud.com",
     github: "https://github.com/stackwill",
+    linkedin: "https://www.linkedin.com/in/william-hanlon-38511b41b/",
   },
   carouselSlides: [
     {

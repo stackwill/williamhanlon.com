@@ -32,6 +32,7 @@ ${siteData.availability}
 
 - Email: ${siteData.contact.email}
 - GitHub: ${markdownLink("github.com/stackwill", siteData.contact.github)}
+- LinkedIn: ${markdownLink("linkedin.com/in/william-hanlon-38511b41b", siteData.contact.linkedin)}
 - Website: ${absoluteUrl("/")}
 
 ## Work Experience
@@ -90,6 +91,7 @@ ${siteData.intro}
 - Website: ${absoluteUrl("/")}
 - Email: ${siteData.contact.email}
 - GitHub: ${siteData.contact.github}
+- LinkedIn: ${siteData.contact.linkedin}
 
 ## Open To
 
