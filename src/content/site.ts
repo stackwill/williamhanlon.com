@@ -115,9 +115,9 @@ export const siteData = {
     languages: "TypeScript, Node.js, Docker, GitHub Actions",
     type: "Revision platform",
     summary:
-      "Past-paper revision built for how I actually work: online, instant and marked against official mark schemes.",
+      "A GCSE revision website that turns past papers into a marked practice flow.",
     description:
-      "I built IHateGCSE because I revise on a computer and wanted to answer real past papers without printing them or having to mark my own work. It became especially useful for science and helped me improve my grades. The best surprise was seeing many classmates use it too, thank me for creating it and ask for more subjects and papers.",
+      "IHateGCSE imports real PMT papers and mark schemes, splits papers into question groups, renders question crops automatically, then allows students to answer actual past papers and get instant AI marking, sourced with the actual mark scheme. I'm self-hosting the entire project on my homelab.",
     stats: [
       { value: "55", label: "imported papers" },
       { value: "1,264", label: "question parts" },
@@ -126,16 +126,16 @@ export const siteData = {
     ],
     features: [
       {
-        title: "Why I built it",
-        body: "I wanted to complete real past papers entirely on my computer, without printing them or relying on myself to mark them",
+        title: "Import pipeline",
+        body: "Paper download, question extraction, image crops, mark scheme extraction and data releases to my server",
       },
       {
-        title: "Used by classmates",
-        body: "Students in my year started using the site, thanked me for making it and asked me to add more revision content",
+        title: "AI marking",
+        body: "Student answer is combined with the mark scheme and any relevant context to provide an accurate mark",
       },
       {
-        title: "How it helps",
-        body: "Answers receive immediate feedback based on the official mark scheme, making digital revision easier and more useful",
+        title: "Self-hosted",
+        body: "Dockerised deployments through GitHub Actions straight onto my own hardware",
       },
     ],
     screenshots: [
