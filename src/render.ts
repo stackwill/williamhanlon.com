@@ -400,12 +400,6 @@ export const renderAppHtml = () => `
           <p class="eyebrow">Technologies</p>
           ${renderHeroTechnologies(heroTechnologies)}
         </div>
-        <nav class="mobile-jump-links" aria-label="Jump to a section">
-          <a href="#overview">Experience</a>
-          <a href="#ihategcse">Featured work</a>
-          <a href="#projects">More projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
       </div>
       <section class="hero-media" aria-label="Placement image carousel" data-scroll-reveal>
         <div class="carousel-shell">
