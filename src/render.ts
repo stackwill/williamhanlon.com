@@ -5,6 +5,7 @@ import {
   type LinkItem,
   type ProjectItem,
 } from "./content/site";
+import { blogPosts, type BlogPost } from "./generated/blog-posts";
 
 export const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
@@ -138,6 +139,9 @@ const languageBadgeStyles: Record<string, { readonly color: string; readonly log
   nodedotjs: { color: "5FA04E", logo: "nodedotjs", logoColor: "white" },
   proxmox: { color: "E57000", logo: "proxmox", logoColor: "white" },
   python: { color: "3776AB", logo: "python", logoColor: "white" },
+  javascript: { color: "F7DF1E", logo: "javascript", logoColor: "171717" },
+  bun: { color: "282421", logo: "bun", logoColor: "white" },
+  sqlite: { color: "003B57", logo: "sqlite", logoColor: "white" },
   rust: { color: "CE422B", logo: "rust", logoColor: "white" },
   typescript: { color: "3178C6", logo: "typescript", logoColor: "white" },
 };
@@ -193,15 +197,15 @@ const renderLanguageBadges = (languages: string) =>
     .join("")}</ul>`;
 
 const renderFeaturedProject = (project: FeaturedProject) => `
-  <section class="section-block featured-project folio-page" id="ihategcse" aria-labelledby="featured-project-heading" data-scroll-progress data-folio-section="ihategcse">
+  <section class="section-block featured-project folio-page${project.layout === "media-left" ? " featured-project--media-left" : ""}" id="${escapeHtml(project.id)}" aria-labelledby="${escapeHtml(project.id)}-heading" data-scroll-progress data-folio-section="${escapeHtml(project.id)}">
     <div class="featured-project-copy" data-scroll-reveal>
-      <p class="eyebrow">Premier project</p>
-      <h2 id="featured-project-heading">
+      <p class="eyebrow">${escapeHtml(project.eyebrow)}</p>
+      <h2 id="${escapeHtml(project.id)}-heading">
         <span class="featured-project-title-text" data-title="${escapeHtml(project.name)}">${escapeHtml(project.name)}</span>
       </h2>
       <p class="featured-project-summary">${escapeHtml(project.summary)}</p>
       <p class="featured-project-description">${escapeHtml(project.description)}</p>
-      <dl class="featured-stats" aria-label="IHateGCSE project metrics">
+      ${project.stats.length ? `<dl class="featured-stats" aria-label="${escapeHtml(project.name)} project metrics">
         ${project.stats
           .map(
             (stat) => `
@@ -212,7 +216,7 @@ const renderFeaturedProject = (project: FeaturedProject) => `
             `
           )
           .join("")}
-      </dl>
+      </dl>` : ""}
       ${renderLanguageBadges(project.languages)}
       <div class="featured-project-actions">
         ${renderFeaturedProjectActions(project.links)}
@@ -234,9 +238,10 @@ const renderFeaturedProject = (project: FeaturedProject) => `
                   data-lightbox-caption="${escapeHtml(screenshot.caption)}"
                 >
                   <img
-                    src="${escapeHtml(screenshot.src)}"
+                    src="${escapeHtml(screenshot.previewSrc ?? screenshot.src)}"
                     alt="${escapeHtml(screenshot.alt)}"
-                    loading="${index === 0 ? "eager" : "lazy"}"
+                    ${screenshot.width && screenshot.height ? `width="${screenshot.width}" height="${screenshot.height}"` : ""}
+                    loading="${project.id === "ihategcse" && index === 0 ? "eager" : "lazy"}"
                     decoding="async"
                   />
                   <span class="featured-screenshot-zoom" aria-hidden="true">
@@ -319,6 +324,114 @@ const renderProjects = (projects: readonly ProjectItem[]) =>
     )
     .join("");
 
+const formatPostDate = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+
+const renderPostMeta = (post: BlogPost) => `
+  <div class="post-meta">
+    <time datetime="${escapeHtml(post.publishedAt)}">${escapeHtml(formatPostDate(post.publishedAt))}</time>
+    <span aria-hidden="true">·</span>
+    <span>${post.readingTime} min read</span>
+  </div>
+`;
+
+const renderTagList = (tags: readonly string[]) =>
+  tags.length
+    ? `<ul class="post-tags" aria-label="Topics">${tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>`
+    : "";
+
+const renderBlogNav = (label = "Portfolio", href = "/") => `
+  <nav class="blog-nav" aria-label="Primary navigation">
+    <a class="blog-wordmark" href="/">WH<span aria-hidden="true">/</span><small>Field notes</small></a>
+    <a class="quiet-nav-link" href="${href}"><span aria-hidden="true">←</span> ${label}</a>
+  </nav>
+`;
+
+const renderBlogIndexHtml = () => `
+  <main class="blog-shell blog-index" aria-labelledby="blog-heading">
+    ${renderBlogNav()}
+    <header class="blog-masthead">
+      <p class="eyebrow">Writing</p>
+      <h1 id="blog-heading">Notes from<br>the build.</h1>
+      <p>Project write-ups, engineering decisions, and things I learned by making them work.</p>
+    </header>
+    <section class="post-index" aria-label="Published articles">
+      ${
+        blogPosts.length
+          ? blogPosts
+              .map(
+                (post, index) => `
+                  <article class="post-preview${index === 0 ? " post-preview-featured" : ""}">
+                    <a class="post-preview-link" href="/blog/${escapeHtml(post.slug)}" aria-label="Read ${escapeHtml(post.title)}">
+                      <div class="post-preview-copy">
+                        <p class="post-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
+                        ${renderPostMeta(post)}
+                        <h2>${escapeHtml(post.title)}</h2>
+                        <p class="post-summary">${escapeHtml(post.summary)}</p>
+                        ${renderTagList(post.tags)}
+                        <span class="post-read-more">Read article <span aria-hidden="true">↗</span></span>
+                      </div>
+                      ${
+                        post.coverImage
+                          ? `<figure class="post-preview-image"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.coverAlt ?? "")}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async"></figure>`
+                          : ""
+                      }
+                    </a>
+                  </article>
+                `
+              )
+              .join("")
+          : `<div class="blog-empty"><p class="eyebrow">In progress</p><h2>The first note is being written.</h2><p>Check back soon for project write-ups and technical field notes.</p></div>`
+      }
+    </section>
+    <footer class="blog-footer"><span>William Hanlon</span><span>Ely, UK</span></footer>
+  </main>
+`;
+
+const renderBlogPostHtml = (post: BlogPost) => `
+  <main class="blog-shell article-shell">
+    ${renderBlogNav("All writing", "/blog")}
+    <article class="blog-article" aria-labelledby="article-heading">
+      <header class="article-header">
+        <p class="eyebrow">Project note</p>
+        <h1 id="article-heading">${escapeHtml(post.title)}</h1>
+        <p class="article-deck">${escapeHtml(post.summary)}</p>
+        <div class="article-details">
+          ${renderPostMeta(post)}
+          ${renderTagList(post.tags)}
+        </div>
+      </header>
+      ${
+        post.coverImage
+          ? `<figure class="article-cover"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.coverAlt ?? "")}" loading="eager" decoding="async"><figcaption>${escapeHtml(post.coverAlt ?? "")}</figcaption></figure>`
+          : ""
+      }
+      <div class="blog-prose">${post.html}</div>
+      <footer class="article-footer">
+        <p>Thanks for reading.</p>
+        <a class="quiet-nav-link" href="/blog"><span aria-hidden="true">←</span> Back to all writing</a>
+      </footer>
+    </article>
+  </main>
+`;
+
+const renderBlogNotFoundHtml = () => `
+  <main class="blog-shell blog-not-found">
+    ${renderBlogNav("All writing", "/blog")}
+    <div>
+      <p class="eyebrow">404</p>
+      <h1>That note isn't here.</h1>
+      <p>It may have moved, or the address may be incomplete.</p>
+      <a class="button-link primary-link" href="/blog">Browse all writing</a>
+    </div>
+  </main>
+`;
+
 const renderCardHtml = () => `
   <main class="card-page" aria-labelledby="card-name">
     <section class="business-card" aria-label="William Hanlon business card">
@@ -390,7 +503,9 @@ export const renderAppHtml = () => `
           <a class="button-link social-link" href="${escapeHtml(siteData.contact.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinLogo}</a>
         </div>
         <div class="hero-tech" aria-label="Technologies I use or am interested in">
-          <p class="eyebrow">Technologies</p>
+          <div class="hero-tech-heading">
+            <p class="eyebrow">Technologies</p>
+          </div>
           ${renderHeroTechnologies(heroTechnologies)}
         </div>
       </div>
@@ -450,6 +565,7 @@ export const renderAppHtml = () => `
     </section>
 
     ${renderFeaturedProject(siteData.featuredProject)}
+    ${renderFeaturedProject(siteData.daysProject)}
 
     <section class="section-block sticky-section projects-scene folio-page" id="projects" aria-labelledby="projects-heading" data-scroll-progress data-folio-section="projects">
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
@@ -486,5 +602,44 @@ export const renderPageHtml = (pathname = "/") => {
     return renderCardHtml();
   }
 
+  if (normalizedPath === "/blog") {
+    return renderBlogIndexHtml();
+  }
+
+  if (normalizedPath.startsWith("/blog/")) {
+    const slug = decodeURIComponent(normalizedPath.slice("/blog/".length));
+    const post = blogPosts.find((candidate) => candidate.slug === slug);
+    return post ? renderBlogPostHtml(post) : renderBlogNotFoundHtml();
+  }
+
   return renderAppHtml();
+};
+
+export const getPageMetadata = (pathname = "/") => {
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+
+  if (normalizedPath === "/blog") {
+    return {
+      title: `Writing — ${siteData.name}`,
+      description: "Project write-ups, engineering decisions, and field notes from William Hanlon.",
+    };
+  }
+
+  if (normalizedPath.startsWith("/blog/")) {
+    const slug = decodeURIComponent(normalizedPath.slice("/blog/".length));
+    const post = blogPosts.find((candidate) => candidate.slug === slug);
+
+    if (post) {
+      return { title: `${post.title} — ${siteData.name}`, description: post.summary };
+    }
+  }
+
+  if (normalizedPath === "/card") {
+    return { title: `${siteData.name} — Business card`, description: siteData.intro };
+  }
+
+  return {
+    title: siteData.name,
+    description: `Portfolio site for ${siteData.name}, a ${siteData.context} interested in software, infrastructure, Linux systems, and AI.`,
+  };
 };

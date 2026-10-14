@@ -3,6 +3,7 @@ import {
   homepageLinkHeader,
   markdownForPathname,
 } from "../src/agent-resources";
+import { blogPosts } from "../src/generated/blog-posts";
 
 type PagesContext = {
   request: Request;
@@ -22,7 +23,21 @@ const markdownAccepted = (request: Request) =>
 
 const isHomepage = (pathname: string) => pathname === "/" || pathname === "";
 
-const htmlPaths = new Set(["/", "/index.html", "/card", "/card/", "/card/index.html"]);
+const htmlPaths = new Set([
+  "/",
+  "/index.html",
+  "/card",
+  "/card/",
+  "/card/index.html",
+  "/blog",
+  "/blog/",
+  "/blog/index.html",
+  ...blogPosts.flatMap((post) => [
+    `/blog/${post.slug}`,
+    `/blog/${post.slug}/`,
+    `/blog/${post.slug}/index.html`,
+  ]),
+]);
 
 export const onRequest = async ({ request, env }: PagesContext) => {
   const url = new URL(request.url);

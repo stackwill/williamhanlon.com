@@ -7,7 +7,8 @@ import {
   renderRobotsTxt,
   renderSitemapXml,
 } from "../src/agent-resources";
-import { renderPageHtml } from "../src/render";
+import { blogPosts } from "../src/generated/blog-posts";
+import { escapeHtml, getPageMetadata, renderPageHtml } from "../src/render";
 
 const indexPath = "dist/index.html";
 const indexFile = Bun.file(indexPath);
@@ -18,12 +19,30 @@ if (!indexHtml.includes(appShell)) {
   throw new Error(`Could not find ${appShell} in ${indexPath}`);
 }
 
-const renderDocument = (pathname: string) => indexHtml.replace(appShell, `<div id="app">${renderPageHtml(pathname)}</div>`);
+const renderDocument = (pathname: string) => {
+  const metadata = getPageMetadata(pathname);
+
+  return indexHtml
+    .replace(appShell, `<div id="app">${renderPageHtml(pathname)}</div>`)
+    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(metadata.title)}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+      `<meta name="description" content="${escapeHtml(metadata.description)}" />`
+    );
+};
 
 await Bun.write(indexPath, renderDocument("/"));
 
 await mkdir("dist/card", { recursive: true });
 await Bun.write("dist/card/index.html", renderDocument("/card"));
+
+const blogPaths = ["/blog", ...blogPosts.map((post) => `/blog/${post.slug}`)];
+
+for (const pathname of blogPaths) {
+  const outputDirectory = `dist${pathname}`;
+  await mkdir(outputDirectory, { recursive: true });
+  await Bun.write(`${outputDirectory}/index.html`, renderDocument(pathname));
+}
 
 await mkdir("dist/.well-known", { recursive: true });
 await Bun.write("dist/sitemap.xml", renderSitemapXml());

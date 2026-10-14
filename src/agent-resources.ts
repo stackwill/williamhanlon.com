@@ -1,11 +1,14 @@
 import { siteData } from "./content/site";
+import { blogPosts } from "./generated/blog-posts";
 
 export const SITE_ORIGIN = "https://williamhanlon.com";
 
 export const canonicalRoutes = [
   { pathname: "/", priority: "1.0" },
   { pathname: "/card", priority: "0.7" },
-] as const;
+  { pathname: "/blog", priority: "0.8" },
+  ...blogPosts.map((post) => ({ pathname: `/blog/${post.slug}`, priority: "0.7" })),
+];
 
 export const homepageLinkHeader =
   '</sitemap.xml>; rel="describedby"; type="application/xml", ' +
@@ -65,6 +68,16 @@ ${featuredProject.stats.map((stat) => `- ${stat.value} ${stat.label}`).join("\n"
 Links:
 ${featuredProject.links.map((link) => `- ${markdownLink(link.label, link.href)}`).join("\n")}
 
+## Featured Project: ${siteData.daysProject.name}
+
+${siteData.daysProject.summary}
+
+${siteData.daysProject.description}
+
+- Type: ${siteData.daysProject.type}
+- Languages: ${siteData.daysProject.languages}
+${siteData.daysProject.links.map((link) => `- ${markdownLink(link.label, link.href)}`).join("\n")}
+
 ## Other Selected Work
 
 ${siteData.projects
@@ -98,6 +111,27 @@ ${siteData.intro}
 Internships, junior opportunities, software projects, infrastructure work, and technical work experience.
 `;
 
+export const renderBlogIndexMarkdown = () => `# Writing by ${siteData.name}
+
+Project write-ups, engineering decisions, and field notes.
+
+${
+  blogPosts.length
+    ? blogPosts
+        .map(
+          (post) => `## ${post.title}
+
+${post.summary}
+
+- Published: ${post.publishedAt}
+- Reading time: ${post.readingTime} minutes
+- URL: ${absoluteUrl(`/blog/${post.slug}`)}`
+        )
+        .join("\n\n")
+    : "No articles have been published yet."
+}
+`;
+
 export const markdownForPathname = (pathname: string) => {
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
 
@@ -107,6 +141,19 @@ export const markdownForPathname = (pathname: string) => {
 
   if (normalizedPath === "/card") {
     return renderCardMarkdown();
+  }
+
+  if (normalizedPath === "/blog") {
+    return renderBlogIndexMarkdown();
+  }
+
+  if (normalizedPath.startsWith("/blog/")) {
+    const slug = decodeURIComponent(normalizedPath.slice("/blog/".length));
+    const post = blogPosts.find((candidate) => candidate.slug === slug);
+
+    if (post) {
+      return `# ${post.title}\n\n${post.summary}\n\n${post.markdown}\n`;
+    }
   }
 
   return null;
@@ -229,6 +276,8 @@ ${siteData.intro}
 
 - ${absoluteUrl("/")} - Portfolio homepage
 - ${absoluteUrl("/card")} - NFC business card page
+- ${absoluteUrl("/blog")} - Project write-ups and engineering field notes
+${blogPosts.map((post) => `- ${absoluteUrl(`/blog/${post.slug}`)} - ${post.title}`).join("\n")}
 
 ## Agent Resources
 
@@ -255,6 +304,12 @@ export const renderApiCatalogJson = () =>
           href: absoluteUrl("/portfolio.md"),
           type: "text/markdown",
           title: "Markdown portfolio summary",
+        },
+        {
+          rel: "collection",
+          href: absoluteUrl("/blog"),
+          type: "text/html",
+          title: "Project writing and technical field notes",
         },
         {
           rel: "describedby",

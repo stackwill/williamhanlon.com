@@ -12,6 +12,9 @@ export type ProjectItem = {
 };
 
 export type FeaturedProject = {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly layout?: "media-left";
   readonly name: string;
   readonly url: string;
   readonly languages: string;
@@ -28,6 +31,9 @@ export type FeaturedProject = {
   }[];
   readonly screenshots: readonly {
     readonly src: string;
+    readonly previewSrc?: string;
+    readonly width?: number;
+    readonly height?: number;
     readonly alt: string;
     readonly caption: string;
   }[];
@@ -110,6 +116,8 @@ export const siteData = {
     "I keep up with the current model landscape and understand concepts like mixture-of-experts.",
   ],
   featuredProject: {
+    id: "ihategcse",
+    eyebrow: "Premier project",
     name: "IHateGCSE",
     url: "https://ihategcse.com",
     languages: "TypeScript, Node.js, Docker, GitHub Actions",
@@ -159,6 +167,47 @@ export const siteData = {
       { label: "Website", href: "https://ihategcse.com/demo/portfolio" },
       { label: "GitHub", href: "https://github.com/stackwill/follow-the-scheme" },
     ],
+  } satisfies FeaturedProject,
+  // All Days presentation content lives here.
+  daysProject: {
+    id: "days",
+    eyebrow: "Featured project",
+    layout: "media-left",
+    name: "Days",
+    url: "https://isthisniche.site",
+    languages: "JavaScript, Bun, SQLite, Docker, GitHub Actions",
+    type: "Full stack diary application",
+    summary: "A little time out of today makes a big difference tomorrow",
+    description:
+      "Days is a private daily diary I built for the web and mobile. I host the service on my Proxmox homelab, routing through Cloudflared to the open internet without having the botnet army at my door.",
+    stats: [],
+    features: [],
+    screenshots: [
+      {
+        src: "/days/desktop.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Days diary editor with a saved sample entry, presented in a Mac-style browser window against a coastal wallpaper.",
+        caption: "A quiet space to write, with automatic saving.",
+      },
+      {
+        src: "/days/home.webp",
+        previewSrc: "/days/home-preview.webp",
+        width: 1200,
+        height: 750,
+        alt: "Days homepage introducing the private daily diary.",
+        caption: "The homepage introduces Days and its writing experience.",
+      },
+      {
+        src: "/days/mobile.webp",
+        previewSrc: "/days/mobile-preview.webp",
+        width: 1200,
+        height: 750,
+        alt: "Days on a phone, showing the same saved sample entry and navigation for today, entries, and settings.",
+        caption: "The same diary, designed for your phone.",
+      },
+    ],
+    links: [{ label: "Website", href: "https://isthisniche.site" }],
   } satisfies FeaturedProject,
   projects: [
     {

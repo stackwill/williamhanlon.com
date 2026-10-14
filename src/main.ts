@@ -1,6 +1,6 @@
 import "./styles.css";
 import { siteData } from "./content/site";
-import { renderCarouselOutcome, renderPageHtml } from "./render";
+import { getPageMetadata, renderCarouselOutcome, renderPageHtml } from "./render";
 
 document.documentElement.classList.add("js");
 
@@ -11,11 +11,16 @@ if (!app) {
 }
 
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-const currentRoute = currentPath === "/card" ? "card" : "home";
+const currentRoute = currentPath === "/card" ? "card" : currentPath === "/blog" ? "blog" : currentPath.startsWith("/blog/") ? "blog-post" : "home";
 
 document.documentElement.dataset.route = currentRoute;
 document.body.dataset.route = currentRoute;
 app.innerHTML = renderPageHtml(currentPath);
+
+const metadata = getPageMetadata(currentPath);
+const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+document.title = metadata.title;
+descriptionMeta?.setAttribute("content", metadata.description);
 
 const slides = Array.from(document.querySelectorAll<HTMLElement>(".carousel-slide"));
 const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".carousel-dot"));
@@ -89,7 +94,18 @@ setActiveSlide(0);
 startCarousel();
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const lightboxTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]"));
+const proseImages = Array.from(document.querySelectorAll<HTMLImageElement>(".blog-prose img, .article-cover img"));
+
+proseImages.forEach((image) => {
+  image.dataset.lightboxSrc = image.currentSrc || image.src;
+  image.dataset.lightboxAlt = image.alt;
+  image.dataset.lightboxCaption = image.closest("figure")?.querySelector("figcaption")?.textContent ?? image.alt;
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.setAttribute("aria-label", `Open image: ${image.alt || "article image"}`);
+});
+
+const lightboxTriggers = Array.from(document.querySelectorAll<HTMLElement>("[data-lightbox-src]"));
 const lightbox = document.createElement("div");
 let lightboxLastFocused: HTMLElement | null = null;
 
@@ -130,7 +146,7 @@ const closeLightbox = () => {
   );
 };
 
-const openLightbox = (trigger: HTMLButtonElement) => {
+const openLightbox = (trigger: HTMLElement) => {
   if (!lightboxImage || !lightboxCaption) {
     return;
   }
@@ -150,6 +166,12 @@ const openLightbox = (trigger: HTMLButtonElement) => {
 
 lightboxTriggers.forEach((trigger) => {
   trigger.addEventListener("click", () => openLightbox(trigger));
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(trigger);
+    }
+  });
 });
 
 lightboxCloseControls.forEach((control) => {
@@ -174,7 +196,6 @@ window.addEventListener("scroll", updateScrollCue, { passive: true });
 const scrollProgressTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-progress]"));
 const scrollRevealTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
 const folioSectionTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-folio-section]"));
-const featuredProjectCopy = document.querySelector<HTMLElement>(".featured-project-copy");
 let scrollEffectFrame: number | undefined;
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
@@ -240,7 +261,7 @@ const updateScrollEffects = () => {
     const shouldShow = rect.top < viewportHeight * 0.82 && rect.bottom > viewportHeight * -0.2;
     target.dataset.inview = String(shouldShow);
 
-    if (target === featuredProjectCopy && shouldShow && target.dataset.glintPlayed !== "true") {
+    if (target.classList.contains("featured-project-copy") && shouldShow && target.dataset.glintPlayed !== "true") {
       target.dataset.glintPlayed = "true";
       target.dataset.glintActive = "true";
     }

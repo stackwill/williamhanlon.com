@@ -98,6 +98,40 @@ Most site updates fall into one of these buckets:
 - Interactive behavior such as the carousel and scroll effects: update `src/main.ts`
 - Visual design and layout: update `src/styles.css`
 
+## Writing Blog Posts
+
+Posts are Markdown files in `content/blog`. To start a post, copy `content/blog/_template.md` to a filename that will become its URL:
+
+```bash
+cp content/blog/_template.md content/blog/my-project.md
+```
+
+You can also create a plain Markdown file and start writing immediately. Files without frontmatter are treated as drafts, use their filename (or first `# Heading`) as the preview title, and use the first paragraph as the summary. The `_template.md` file itself is ignored because filenames beginning with `_` are reserved for templates.
+
+The frontmatter controls the article title, summary, date, tags, cover image, and publication state. Keep `draft: true` while writing. Drafts are never included by the normal deployment build.
+
+Preview drafts during development:
+
+```bash
+bun run dev
+```
+
+For a production-style preview with prerendered HTML, route metadata, and the same output structure used for deployment:
+
+```bash
+bun run preview:blog
+```
+
+Then open the local URL printed by Vite and visit `/blog`. Draft posts are included in both preview modes and look exactly like published posts. To publish, change `draft` to `false` (or remove the field) and deploy with the normal `bun run build` command.
+
+Markdown supports headings, emphasis, links, ordered and unordered lists, blockquotes, tables, fenced code blocks, inline HTML, and images. Put local images in `public/blog/images` and reference them like this:
+
+```md
+![Useful alternative text](/blog/images/screenshot.png "Optional visible caption")
+```
+
+Article images can be opened full screen. The image alt text remains available to screen readers, while the optional Markdown title becomes the visible caption.
+
 ## Notes
 
 - The project is intentionally small and direct.
