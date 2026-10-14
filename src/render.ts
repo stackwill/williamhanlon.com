@@ -204,7 +204,11 @@ const renderFeaturedProject = (project: FeaturedProject) => `
         <span class="featured-project-title-text" data-title="${escapeHtml(project.name)}">${escapeHtml(project.name)}</span>
       </h2>
       <p class="featured-project-summary">${escapeHtml(project.summary)}</p>
-      <p class="featured-project-description">${escapeHtml(project.description)}</p>
+      <p class="featured-project-description desktop-project-description">${escapeHtml(project.description)}</p>
+      <details class="mobile-project-details">
+        <summary>How it works</summary>
+        <p class="featured-project-description">${escapeHtml(project.description)}</p>
+      </details>
       ${project.stats.length ? `<dl class="featured-stats" aria-label="${escapeHtml(project.name)} project metrics">
         ${project.stats
           .map(
@@ -308,10 +312,13 @@ const renderCarouselDots = (slides: readonly CarouselSlide[]) =>
 const renderProjects = (projects: readonly ProjectItem[]) =>
   projects
     .map(
-      (project) => `
+      (project, index) => `
         <article class="project-item" data-scroll-reveal>
           <div class="project-meta">
-            <p class="project-kicker">${escapeHtml(project.type)}</p>
+            <div class="project-kicker-row">
+              <p class="project-kicker">${escapeHtml(project.type)}</p>
+              <span class="project-number" aria-hidden="true">0${index + 1}</span>
+            </div>
             <h3>${escapeHtml(project.name)}</h3>
           </div>
           <div class="project-body">
@@ -571,6 +578,7 @@ export const renderAppHtml = () => `
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
         <p class="eyebrow">Projects</p>
         <h2 id="projects-heading">Other selected work</h2>
+        <p class="mobile-swipe-note">Swipe to browse</p>
       </div>
       <div class="project-list">
         ${renderProjects(siteData.projects)}
