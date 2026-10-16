@@ -674,60 +674,51 @@ select {
 }
 
 .scroll-cue {
-  position: fixed;
+  position: absolute;
   left: 50%;
-  bottom: clamp(1.4rem, 4vh, 2.5rem);
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: max-content;
+  max-width: 100%;
+  min-height: 2.9rem;
   color: var(--text);
-  box-shadow: 0 14px 38px rgba(24, 20, 14, 0.12);
-  backdrop-filter: blur(14px);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
   text-decoration: none;
-  opacity: 0.86;
   transform: translateX(-50%);
-  transition:
-    opacity 260ms ease,
-    visibility 260ms ease,
-    transform 260ms ease;
-  animation: scroll-cue-float 1600ms cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  transition: color 180ms ease;
+}
+
+.scroll-cue em {
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 .scroll-cue-arrow {
-  width: 0.9rem;
-  height: 0.9rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  translate: 0 -0.16rem;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.75rem;
+  transition: transform 180ms var(--ease-out-quint);
 }
 
 .scroll-cue:hover {
-  color: var(--text);
-  opacity: 1;
+  color: var(--muted);
 }
 
-:root[data-scrolled="true"] .scroll-cue {
-  visibility: hidden;
-  opacity: 0;
-  transform: translate(-50%, 0.65rem);
-  animation-play-state: paused;
+.scroll-cue:hover .scroll-cue-arrow,
+.scroll-cue:focus-visible .scroll-cue-arrow {
+  transform: translateY(0.2rem);
 }
 
-@keyframes scroll-cue-float {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-
-  50% {
-    transform: translate(-50%, 0.55rem);
-  }
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
 }
 
 @keyframes featured-title-glow {
@@ -2031,7 +2022,11 @@ select {
   }
 
   .scroll-cue {
-    display: none;
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 1rem;
+    transform: none;
   }
 
   .overview-grid {
@@ -2418,10 +2413,6 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .scroll-cue {
-    animation: none;
   }
 
   .featured-screenshot img,

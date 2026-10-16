@@ -532,8 +532,11 @@ export const renderAppHtml = () => `
           <div class="carousel-outcome-host">${renderCarouselOutcome(siteData.carouselSlides[0])}</div>
         </div>
       </section>
-      <a class="scroll-cue" href="#ihategcse" aria-label="Scroll to featured projects">
-        <span class="scroll-cue-arrow" aria-hidden="true"></span>
+      <a class="scroll-cue" href="#ihategcse">
+        <span>My best work <em>(yet)</em></span>
+        <svg class="scroll-cue-arrow" width="20" height="28" viewBox="0 0 20 28" fill="none" aria-hidden="true">
+          <path d="M10 2v23m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </a>
     </header>
 

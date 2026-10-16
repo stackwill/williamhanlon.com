@@ -186,13 +186,6 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-const updateScrollCue = () => {
-  document.documentElement.dataset.scrolled = String(window.scrollY > 8);
-};
-
-updateScrollCue();
-window.addEventListener("scroll", updateScrollCue, { passive: true });
-
 const scrollProgressTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-progress]"));
 const scrollRevealTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
 const folioSectionTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-folio-section]"));
