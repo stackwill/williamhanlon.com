@@ -684,10 +684,11 @@ select {
   max-width: 100%;
   min-height: 2.9rem;
   color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.15rem, 2vw, 1.6rem);
   font-style: italic;
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   line-height: 1.2;
   text-decoration: none;
   transform: translateX(-50%);
@@ -696,9 +697,6 @@ select {
 
 .scroll-cue em {
   color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
 }
 
 .scroll-cue-arrow {
