@@ -10,6 +10,7 @@
   --accent-soft: #ded5c8;
   --max-width: 76rem;
   --gutter: clamp(1rem, 3vw, 2rem);
+  --section-gap: clamp(2.2rem, 6vw, 4.5rem);
   --radius: 1.1rem;
   --shadow: 0 18px 50px rgba(24, 20, 14, 0.08);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -103,7 +104,7 @@ select {
 }
 
 .folio-page + .folio-page {
-  margin-top: clamp(2.2rem, 6vw, 4.5rem);
+  margin-top: var(--section-gap);
 }
 
 .folio-page::after {
@@ -152,11 +153,12 @@ select {
 }
 
 .hero {
+  --hero-bottom-space: clamp(4rem, 9vh, 6.5rem);
   position: relative;
   display: grid;
   gap: clamp(1.5rem, 2.8vw, 2.75rem);
   align-items: start;
-  padding: 0.35rem 0 clamp(4rem, 9vh, 6.5rem);
+  padding: 0.35rem 0 var(--hero-bottom-space);
 }
 
 .hero-copy {
@@ -676,7 +678,7 @@ select {
 .scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: calc((var(--hero-bottom-space) - var(--section-gap)) / 2);
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -691,7 +693,7 @@ select {
   letter-spacing: -0.025em;
   line-height: 1.2;
   text-decoration: none;
-  transform: translateX(-50%);
+  transform: translate(-50%, 50%);
   transition: color 180ms ease;
 }
 
@@ -1884,6 +1886,7 @@ select {
   :root {
     --gutter: 1rem;
     --radius: 1rem;
+    --section-gap: 3.5rem;
   }
 
   .page-shell {
@@ -1891,13 +1894,10 @@ select {
     padding-bottom: max(2rem, env(safe-area-inset-bottom));
   }
 
-  .folio-page + .folio-page {
-    margin-top: 3.5rem;
-  }
-
   .hero {
+    --hero-bottom-space: 6.25rem;
     gap: 1.25rem;
-    padding: 0 0 1.1rem;
+    padding: 0 0 var(--hero-bottom-space);
   }
 
   .hero-copy {
@@ -2018,14 +2018,6 @@ select {
 
   .tech-badge {
     height: 1.45rem;
-  }
-
-  .scroll-cue {
-    position: static;
-    grid-column: 1 / -1;
-    justify-self: center;
-    margin-top: 1rem;
-    transform: none;
   }
 
   .overview-grid {
