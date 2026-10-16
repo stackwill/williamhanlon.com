@@ -685,6 +685,7 @@ select {
   min-height: 2.9rem;
   color: var(--text);
   font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-style: italic;
   font-weight: 750;
   letter-spacing: -0.035em;
   line-height: 1.2;
