@@ -532,10 +532,12 @@ export const renderAppHtml = () => `
           <div class="carousel-outcome-host">${renderCarouselOutcome(siteData.carouselSlides[0])}</div>
         </div>
       </section>
-      <a class="scroll-cue" href="#overview" aria-label="Scroll to experience summary">
+      <a class="scroll-cue" href="#ihategcse" aria-label="Scroll to featured projects">
         <span class="scroll-cue-arrow" aria-hidden="true"></span>
       </a>
     </header>
+
+    ${renderFeaturedProject(siteData.featuredProject)}
 
     <section class="overview-grid folio-page" id="overview" aria-label="Core experience summary" data-folio-section="overview">
       <article class="info-panel" data-scroll-reveal>
@@ -553,8 +555,12 @@ export const renderAppHtml = () => `
         </div>
         ${renderBulletList(siteData.infrastructure.slice(0, 5), "panel-list")}
       </article>
+    </section>
 
-      <article class="info-panel" data-scroll-reveal>
+    ${renderFeaturedProject(siteData.daysProject)}
+
+    <section class="overview-grid folio-page" id="capabilities" aria-label="Delivery and development summary" data-folio-section="capabilities">
+      <article class="info-panel info-panel--delivery" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Delivery</p>
           <h2 id="delivery-heading">Deployment and ops</h2>
@@ -562,7 +568,7 @@ export const renderAppHtml = () => `
         ${renderBulletList(siteData.delivery, "panel-list")}
       </article>
 
-      <article class="info-panel" data-scroll-reveal>
+      <article class="info-panel info-panel--ai" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Focus</p>
           <h2 id="ai-heading">AI-based development</h2>
@@ -570,9 +576,6 @@ export const renderAppHtml = () => `
         ${renderBulletList(siteData.ai, "panel-list")}
       </article>
     </section>
-
-    ${renderFeaturedProject(siteData.featuredProject)}
-    ${renderFeaturedProject(siteData.daysProject)}
 
     <section class="section-block sticky-section projects-scene folio-page" id="projects" aria-labelledby="projects-heading" data-scroll-progress data-folio-section="projects">
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>

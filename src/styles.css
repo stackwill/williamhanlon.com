@@ -2074,11 +2074,11 @@ select {
     --mobile-card-accent: #566e6a;
   }
 
-  .info-panel:nth-child(3) {
+  .info-panel.info-panel--delivery {
     --mobile-card-accent: #82734f;
   }
 
-  .info-panel:nth-child(4) {
+  .info-panel.info-panel--ai {
     --mobile-card-accent: #78697c;
   }
 
