@@ -22,18 +22,7 @@ document.body.dataset.route = currentRoute;
 app.innerHTML = renderPageHtml(currentPath);
 
 if (currentRoute === "home") {
-  // 3D wax lamp loads after first paint; the 2D shader is the fallback
-  const loadLava = () => {
-    import("./lava3d")
-      .then(({ startLavaLamp3D }) => startLavaLamp3D())
-      .catch(() => startLavaLamp());
-  };
-
-  if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(loadLava, { timeout: 1200 });
-  } else {
-    setTimeout(loadLava, 200);
-  }
+  startLavaLamp();
 }
 
 const metadata = getPageMetadata(currentPath);

@@ -929,7 +929,7 @@ select {
   z-index: 1;
 }
 
-/* Lava lamp: fixed wax layer behind everything on the home page */
+/* Lava lamp: live wax layer fixed behind the home page */
 .lava-lamp {
   position: fixed;
   inset: 0;
@@ -937,15 +937,6 @@ select {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-}
-
-.lava-lamp--3d {
-  opacity: 0;
-  transition: opacity 1200ms var(--ease);
-}
-
-.lava-lamp--3d.is-ready {
-  opacity: 0.9;
 }
 
 body[data-route="home"] {
