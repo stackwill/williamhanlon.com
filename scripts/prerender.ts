@@ -11,6 +11,7 @@ import { blogPosts } from "../src/generated/blog-posts";
 import { escapeHtml, getPageMetadata, renderPageHtml } from "../src/render";
 
 const indexPath = "dist/index.html";
+const siteOrigin = "https://williamhanlon.com";
 const indexFile = Bun.file(indexPath);
 const indexHtml = await indexFile.text();
 const appShell = '<div id="app"></div>';
@@ -28,6 +29,18 @@ const renderDocument = (pathname: string) => {
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
       `<meta name="description" content="${escapeHtml(metadata.description)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:url" content="${siteOrigin}${pathname === "/" ? "/" : `${pathname}/`}" />`
     );
 };
 

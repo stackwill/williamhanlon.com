@@ -959,6 +959,38 @@ body[data-route="home"] {
   isolation: isolate;
 }
 
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.site-footer-links a {
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color var(--fast) var(--ease);
+}
+
+.site-footer-links a:hover {
+  color: var(--text);
+}
+
 /* ---------- Lightbox ---------- */
 
 .image-lightbox[hidden] {
@@ -1702,7 +1734,7 @@ a.business-card-link:hover strong {
   }
 
   .contact-section {
-    padding-bottom: 64px;
+    padding-bottom: 32px;
   }
 
   .blog-masthead {

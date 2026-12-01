@@ -584,6 +584,15 @@ export const renderAppHtml = () => `
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <span>${escapeHtml(siteData.name)} · ${escapeHtml(siteData.location)}</span>
+      <nav class="site-footer-links" aria-label="Elsewhere">
+        ${blogPosts.length ? `<a href="/blog">Writing</a>` : ""}
+        <a href="${escapeHtml(siteData.contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${escapeHtml(siteData.contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
   </main>
 `;
 
