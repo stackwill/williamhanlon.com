@@ -136,8 +136,6 @@ const hostingNotes: Record<string, string> = {
 };
 
 
-const squigglePath = "M4 14C18 4 30 4 42 12S66 22 80 12S106 2 120 10S146 20 156 12";
-
 const projectTones: Record<string, string> = { ihategcse: "coral", days: "sage" };
 
 const splitList = (value: string) =>
@@ -539,7 +537,6 @@ export const renderAppHtml = () => `
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
-        <svg class="heading-squiggle" viewBox="0 0 160 24" aria-hidden="true" focusable="false"><path d="${squigglePath}" /></svg>
         <p class="section-note">Email is the quickest way to reach me</p>
       </div>
       <div class="contact-grid" data-scroll-reveal>

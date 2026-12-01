@@ -929,20 +929,6 @@ select {
   z-index: 1;
 }
 
-.heading-squiggle path {
-  fill: none;
-  stroke: var(--ink-ember);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.heading-squiggle {
-  width: 132px;
-  height: 20px;
-  margin-top: 4px;
-  overflow: visible;
-}
-
 /* Lava lamp: fixed wax layer behind everything on the home page */
 .lava-lamp {
   position: fixed;

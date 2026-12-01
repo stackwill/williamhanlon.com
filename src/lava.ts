@@ -40,7 +40,7 @@ void main() { gl_Position = vec4(position, 0.0, 1.0); }
 `;
 
 const fragmentSource = `
-precision highp float;
+precision mediump float;
 #define N ${blobs.length}
 uniform vec3 uBalls[N];
 uniform vec3 uColors[N];
@@ -50,7 +50,6 @@ void main() {
   vec2 p = gl_FragCoord.xy;
   float field = 0.0;
   vec3 tint = vec3(0.0);
-  float weight = 0.0;
   for (int i = 0; i < N; i++) {
     vec2 d = p - uBalls[i].xy;
     float r = uBalls[i].z;
@@ -58,19 +57,13 @@ void main() {
     float k = max(0.0, 1.0 - dot(d, d) / (r * r));
     float f = k * k * k;
     field += f;
-    // Weight colour by a sharper power so each blob keeps its own wax colour
-    // and only blends in a narrow seam where blobs meet
-    float w = f * f * f * f;
-    tint += uColors[i] * w;
-    weight += w;
+    tint += uColors[i] * f;
   }
-  vec3 color = tint / max(weight, 1e-12);
+  vec3 color = tint / max(field, 0.0001);
   // Wax edge: a firm body with a short soft rim
-  float body = smoothstep(0.265, 0.295, field);
-  // Wax shading: a lighter rim where the blob thins, a deeper core
-  float depth = smoothstep(0.3, 1.1, field);
-  color = mix(color * 1.05, color * 0.9, depth);
-  color = min(color, vec3(1.0));
+  float body = smoothstep(0.24, 0.32, field);
+  // A touch deeper toward the core, like light through wax
+  color *= 1.0 - 0.07 * smoothstep(0.4, 1.2, field);
   float a = body * uStrength;
   gl_FragColor = vec4(color * a, a);
 }
@@ -119,7 +112,7 @@ export const startLavaLamp = () => {
 
   document.body.prepend(canvas);
 
-  const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+  const scale = 0.5;
   const balls = new Float32Array(blobs.length * 3);
   let width = 0;
   let height = 0;
