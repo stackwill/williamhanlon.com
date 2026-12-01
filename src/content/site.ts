@@ -60,7 +60,7 @@ export const siteData = {
     "I build and experiment with software, infrastructure, Linux systems and AI.",
   availability: "Looking for internships or junior opportunities.",
   contact: {
-    email: "willliamjhanlon@icloud.com",
+    email: "williamjhanlon@icloud.com",
     github: "https://github.com/stackwill",
     linkedin: "https://www.linkedin.com/in/william-hanlon-38511b41b/",
   },
