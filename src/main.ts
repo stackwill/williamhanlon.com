@@ -1,6 +1,6 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/opsz.css";
 import "./styles.css";
 import { siteData } from "./content/site";
 import { getPageMetadata, renderCarouselOutcome, renderPageHtml } from "./render";

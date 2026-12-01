@@ -135,6 +135,55 @@ const hostingNotes: Record<string, string> = {
   days: "Running on my Proxmox homelab",
 };
 
+
+// Flat cut-paper shapes printed behind the photo and screenshots. They overlap
+// with multiply blending so crossings read like a riso misregistration.
+const blobPaths = {
+  a: "M191.0 88.0C190.5 109.5 181.9 156.0 163.3 169.6C144.7 183.2 103.2 170.4 79.4 169.8C55.6 169.2 29.5 181.9 20.4 166.0C11.3 150.1 11.2 100.2 24.8 74.4C38.4 48.6 78.5 16.8 102.1 11.2C125.7 5.6 151.6 27.8 166.4 40.6C181.2 53.5 191.5 66.5 191.0 88.0Z",
+  b: "M192.3 97.8C191.2 126.2 158.4 163.8 139.4 179.4C120.5 194.9 97.8 195.7 78.8 191.0C59.9 186.4 36.9 175.1 25.7 151.6C14.4 128.1 4.8 71.1 11.5 50.1C18.2 29.0 43.5 32.1 65.9 25.2C88.4 18.3 125.1 -3.3 146.2 8.8C167.2 20.9 193.5 69.4 192.3 97.8Z",
+  c: "M196.1 83.7C196.6 105.1 168.2 153.7 150.8 173.3C133.4 192.9 114.5 209.1 91.6 201.2C68.7 193.4 23.9 149.0 13.4 126.3C2.9 103.6 20.4 82.3 28.4 65.3C36.4 48.3 41.4 27.8 61.3 24.4C81.2 21.0 125.4 35.1 147.9 45.0C170.3 54.9 195.7 62.3 196.1 83.7Z",
+  d: "M171.0 105.0C174.8 126.1 173.2 141.5 155.9 155.9C138.6 170.3 88.6 197.6 67.4 191.4C46.2 185.1 34.2 138.4 28.7 118.4C23.2 98.4 28.0 88.7 34.5 71.6C41.0 54.4 51.4 22.8 67.8 15.7C84.2 8.7 115.8 14.4 133.0 29.2C150.2 44.1 167.2 83.9 171.0 105.0Z",
+  e: "M175.9 93.3C172.5 117.2 157.2 145.6 141.1 160.4C125.1 175.2 98.3 182.9 79.7 182.2C61.0 181.5 40.0 172.9 29.2 156.1C18.4 139.2 8.1 101.6 14.7 81.1C21.3 60.7 44.2 43.9 68.6 33.2C93.0 22.6 143.2 7.1 161.1 17.2C179.0 27.2 179.2 69.4 175.9 93.3Z",
+} as const;
+
+const squigglePath = "M4 14C18 4 30 4 42 12S66 22 80 12S106 2 120 10S146 20 156 12";
+
+type SplashShape = { readonly blob: keyof typeof blobPaths; readonly tone: string; readonly slot: string };
+
+const splashSets: Record<string, readonly SplashShape[]> = {
+  hero: [
+    { blob: "a", tone: "ochre", slot: "hero-1" },
+    { blob: "b", tone: "sage", slot: "hero-2" },
+    { blob: "e", tone: "coral", slot: "hero-3" },
+  ],
+  ihategcse: [
+    { blob: "c", tone: "coral", slot: "shots-1" },
+    { blob: "d", tone: "ochre", slot: "shots-2" },
+  ],
+  days: [
+    { blob: "d", tone: "sage", slot: "shots-1" },
+    { blob: "a", tone: "sky", slot: "shots-2" },
+  ],
+};
+
+const renderSplash = (set: string, withSquiggle = false) => {
+  const shapes = splashSets[set] ?? [];
+
+  return `
+    <div class="splash splash--${escapeHtml(set)}" aria-hidden="true">
+      ${shapes
+        .map(
+          (shape) =>
+            `<svg class="splash-shape" data-slot="${shape.slot}" data-tone="${shape.tone}" viewBox="0 0 200 200" preserveAspectRatio="none" focusable="false"><path d="${blobPaths[shape.blob]}" /></svg>`
+        )
+        .join("")}
+      ${withSquiggle ? `<svg class="splash-squiggle" viewBox="0 0 160 24" focusable="false"><path d="${squigglePath}" /></svg>` : ""}
+    </div>
+  `;
+};
+
+const projectTones: Record<string, string> = { ihategcse: "coral", days: "sage" };
+
 const splitList = (value: string) =>
   value
     .split(",")
@@ -153,7 +202,7 @@ const expandIcon = `
 `;
 
 const renderFeaturedProject = (project: FeaturedProject) => `
-  <section class="section-block featured-project${project.layout === "media-left" ? " featured-project--media-left" : ""}" id="${escapeHtml(project.id)}" aria-labelledby="${escapeHtml(project.id)}-heading" >
+  <section data-tone="${projectTones[project.id] ?? "ochre"}" class="section-block featured-project${project.layout === "media-left" ? " featured-project--media-left" : ""}" id="${escapeHtml(project.id)}" aria-labelledby="${escapeHtml(project.id)}-heading" >
     <div class="featured-project-copy" data-scroll-reveal>
       <p class="eyebrow">${escapeHtml(project.eyebrow)}</p>
       <h2 id="${escapeHtml(project.id)}-heading">${escapeHtml(project.name)}</h2>
@@ -185,6 +234,7 @@ const renderFeaturedProject = (project: FeaturedProject) => `
     </div>
 
     <div class="featured-project-media" data-scroll-reveal>
+      ${renderSplash(project.id)}
       <div class="featured-screenshot-stack">
         ${project.screenshots
           .map(
@@ -463,6 +513,7 @@ export const renderAppHtml = () => `
         </div>
       </div>
       <section class="hero-media" aria-label="Placement image carousel">
+        ${renderSplash("hero", true)}
         <div class="carousel-shell">
           <div class="carousel-viewport">
             ${renderCarouselSlides(siteData.carouselSlides)}
@@ -483,7 +534,7 @@ export const renderAppHtml = () => `
     ${renderFeaturedProject(siteData.featuredProject)}
 
     <section class="overview-grid" id="overview" aria-label="Core experience summary">
-      <article class="info-panel" data-scroll-reveal>
+      <article class="info-panel" data-tone="ochre" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">${escapeHtml(siteData.placement.eyebrow)}</p>
           <h2>${renderMissionGlobalDisplayText()}</h2>
@@ -491,7 +542,7 @@ export const renderAppHtml = () => `
         <p class="panel-copy">${renderMissionGlobalText(siteData.placement.caption)}</p>
       </article>
 
-      <article class="info-panel" data-scroll-reveal>
+      <article class="info-panel" data-tone="sage" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Systems</p>
           <h2 id="infrastructure-heading">Infrastructure</h2>
@@ -503,7 +554,7 @@ export const renderAppHtml = () => `
     ${renderFeaturedProject(siteData.daysProject)}
 
     <section class="overview-grid" id="capabilities" aria-label="Delivery and development summary">
-      <article class="info-panel info-panel--delivery" data-scroll-reveal>
+      <article class="info-panel info-panel--delivery" data-tone="sky" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Delivery</p>
           <h2 id="delivery-heading">Deployment and ops</h2>
@@ -511,7 +562,7 @@ export const renderAppHtml = () => `
         ${renderBulletList(siteData.delivery, "panel-list")}
       </article>
 
-      <article class="info-panel info-panel--ai" data-scroll-reveal>
+      <article class="info-panel info-panel--ai" data-tone="coral" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Focus</p>
           <h2 id="ai-heading">AI-based development</h2>
@@ -534,6 +585,7 @@ export const renderAppHtml = () => `
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
+        <svg class="heading-squiggle" viewBox="0 0 160 24" aria-hidden="true" focusable="false"><path d="${squigglePath}" /></svg>
         <p class="section-note">Email is the quickest way to reach me</p>
       </div>
       <div class="contact-grid" data-scroll-reveal>
