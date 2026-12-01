@@ -6,6 +6,16 @@ import {
   type ProjectItem,
 } from "./content/site";
 import { blogPosts, type BlogPost } from "./generated/blog-posts";
+import {
+  siAnsible,
+  siClaude,
+  siDocker,
+  siGithubactions,
+  siKubernetes,
+  siLinux,
+  siProxmox,
+  siPython,
+} from "simple-icons";
 
 export const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
@@ -221,8 +231,34 @@ const renderFeaturedProject = (project: FeaturedProject) => `
   </section>
 `;
 
+// Monochrome brand marks (Simple Icons, CC0). Codex isn't in the set, so its
+// mark is drawn from /codex-logo.png as a mask in the same ink.
+const toolIcons: Record<string, { readonly path: string }> = {
+  Linux: siLinux,
+  Proxmox: siProxmox,
+  Docker: siDocker,
+  "Claude Code": siClaude,
+  Python: siPython,
+  Kubernetes: siKubernetes,
+  "GitHub Actions": siGithubactions,
+  Ansible: siAnsible,
+};
+
+const renderToolIcon = (tool: string) => {
+  if (tool === "Codex") {
+    return `<span class="tool-icon tool-icon--mask" style="--icon: url(/codex-logo.png)" aria-hidden="true"></span>`;
+  }
+
+  const icon = toolIcons[tool];
+  return icon
+    ? `<svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="${icon.path}" /></svg>`
+    : "";
+};
+
 const renderHeroTechnologies = (technologies: readonly string[]) =>
-  `<ul class="tool-list">${technologies.map((technology) => `<li>${escapeHtml(technology)}</li>`).join("")}</ul>`;
+  `<ul class="tool-list">${technologies
+    .map((technology) => `<li>${renderToolIcon(technology)}${escapeHtml(technology)}</li>`)
+    .join("")}</ul>`;
 
 const renderCarouselSlides = (slides: readonly CarouselSlide[]) =>
   slides
