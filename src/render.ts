@@ -127,82 +127,36 @@ const renderFeaturedProjectActions = (links: readonly LinkItem[]) =>
 
 const mainWebsiteUrl = "https://williamhanlon.com/";
 
-const languageBadgeStyles: Record<string, { readonly color: string; readonly logo: string; readonly logoColor: string }> = {
-  ansible: { color: "EE0000", logo: "ansible", logoColor: "white" },
-  claudecode: { color: "D97757", logo: "claude", logoColor: "white" },
-  docker: { color: "2496ED", logo: "docker", logoColor: "white" },
-  githubactions: { color: "2088FF", logo: "githubactions", logoColor: "white" },
-  go: { color: "00ADD8", logo: "go", logoColor: "white" },
-  linux: { color: "FCC624", logo: "linux", logoColor: "171717" },
-  lua: { color: "2C2D72", logo: "lua", logoColor: "white" },
-  kubernetes: { color: "326CE5", logo: "kubernetes", logoColor: "white" },
-  nodedotjs: { color: "5FA04E", logo: "nodedotjs", logoColor: "white" },
-  proxmox: { color: "E57000", logo: "proxmox", logoColor: "white" },
-  python: { color: "3776AB", logo: "python", logoColor: "white" },
-  javascript: { color: "F7DF1E", logo: "javascript", logoColor: "171717" },
-  bun: { color: "282421", logo: "bun", logoColor: "white" },
-  sqlite: { color: "003B57", logo: "sqlite", logoColor: "white" },
-  rust: { color: "CE422B", logo: "rust", logoColor: "white" },
-  typescript: { color: "3178C6", logo: "typescript", logoColor: "white" },
-};
-
 const heroTechnologies = ["Linux", "Proxmox", "Docker", "Codex", "Claude Code", "Python", "Kubernetes", "GitHub Actions", "Ansible"];
 
-const getBadgeStyle = (label: string) => {
-  const slug = label.toLowerCase().replace(/\./g, "dot").replace(/[^a-z0-9]+/g, "");
-  return {
-    badge: languageBadgeStyles[slug] ?? {
-      color: "655F58",
-      logo: "code",
-      logoColor: "white",
-    },
-    slug,
-  };
+// Projects that actually run on William's own hardware get the status line.
+const hostingNotes: Record<string, string> = {
+  ihategcse: "Self-hosted on my homelab",
+  days: "Running on my Proxmox homelab",
 };
 
-const renderBadgeImage = (label: string, className: string) => {
-  const { badge } = getBadgeStyle(label);
-
-  if (label === "Codex") {
-    return `
-      <img
-        class="${className}"
-        src="/codex-badge.svg"
-        alt="Codex"
-        loading="lazy"
-        decoding="async"
-      />
-    `;
-  }
-
-  const src = `https://img.shields.io/badge/${encodeURIComponent(label)}-${badge.color}?style=flat-square&logo=${encodeURIComponent(badge.logo)}&logoColor=${encodeURIComponent(badge.logoColor)}`;
-
-  return `
-    <img
-      class="${className}"
-      src="${escapeHtml(src)}"
-      alt="${escapeHtml(label)}"
-      loading="lazy"
-      decoding="async"
-    />
-  `;
-};
-
-const renderLanguageBadges = (languages: string) =>
-  `<ul class="language-badge-list">${languages
+const splitList = (value: string) =>
+  value
     .split(",")
-    .map((language) => language.trim())
-    .filter(Boolean)
-    .map((language) => `<li>${renderBadgeImage(language, "language-badge")}</li>`)
-    .join("")}</ul>`;
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+const renderStackLine = (languages: string) =>
+  `<p class="stack-line"><span class="visually-hidden">Built with </span>${splitList(languages)
+    .map((language) => `<span>${escapeHtml(language)}</span>`)
+    .join('<span class="stack-sep" aria-hidden="true">/</span>')}</p>`;
+
+const expandIcon = `
+  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+`;
 
 const renderFeaturedProject = (project: FeaturedProject) => `
-  <section class="section-block featured-project folio-page${project.layout === "media-left" ? " featured-project--media-left" : ""}" id="${escapeHtml(project.id)}" aria-labelledby="${escapeHtml(project.id)}-heading" data-scroll-progress data-folio-section="${escapeHtml(project.id)}">
+  <section class="section-block featured-project${project.layout === "media-left" ? " featured-project--media-left" : ""}" id="${escapeHtml(project.id)}" aria-labelledby="${escapeHtml(project.id)}-heading" >
     <div class="featured-project-copy" data-scroll-reveal>
       <p class="eyebrow">${escapeHtml(project.eyebrow)}</p>
-      <h2 id="${escapeHtml(project.id)}-heading">
-        <span class="featured-project-title-text" data-title="${escapeHtml(project.name)}">${escapeHtml(project.name)}</span>
-      </h2>
+      <h2 id="${escapeHtml(project.id)}-heading">${escapeHtml(project.name)}</h2>
       <p class="featured-project-summary">${escapeHtml(project.summary)}</p>
       <p class="featured-project-description desktop-project-description">${escapeHtml(project.description)}</p>
       <details class="mobile-project-details">
@@ -221,7 +175,10 @@ const renderFeaturedProject = (project: FeaturedProject) => `
           )
           .join("")}
       </dl>` : ""}
-      ${renderLanguageBadges(project.languages)}
+      <div class="featured-spec">
+        ${hostingNotes[project.id] ? `<p class="status-line"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(hostingNotes[project.id])}</p>` : ""}
+        ${renderStackLine(project.languages)}
+      </div>
       <div class="featured-project-actions">
         ${renderFeaturedProjectActions(project.links)}
       </div>
@@ -248,10 +205,7 @@ const renderFeaturedProject = (project: FeaturedProject) => `
                     loading="${project.id === "ihategcse" && index === 0 ? "eager" : "lazy"}"
                     decoding="async"
                   />
-                  <span class="featured-screenshot-zoom" aria-hidden="true">
-                    <span></span>
-                    View
-                  </span>
+                  <span class="featured-screenshot-zoom" aria-hidden="true">${expandIcon}</span>
                 </button>
                 <figcaption>${escapeHtml(screenshot.caption)}</figcaption>
               </figure>
@@ -265,9 +219,7 @@ const renderFeaturedProject = (project: FeaturedProject) => `
 `;
 
 const renderHeroTechnologies = (technologies: readonly string[]) =>
-  `<ul class="tech-badge-list">${technologies
-    .map((technology) => `<li>${renderBadgeImage(technology, "tech-badge")}</li>`)
-    .join("")}</ul>`;
+  `<ul class="tool-list">${technologies.map((technology) => `<li>${escapeHtml(technology)}</li>`).join("")}</ul>`;
 
 const renderCarouselSlides = (slides: readonly CarouselSlide[]) =>
   slides
@@ -312,20 +264,17 @@ const renderCarouselDots = (slides: readonly CarouselSlide[]) =>
 const renderProjects = (projects: readonly ProjectItem[]) =>
   projects
     .map(
-      (project, index) => `
+      (project) => `
         <article class="project-item" data-scroll-reveal>
           <div class="project-meta">
-            <div class="project-kicker-row">
-              <p class="project-kicker">${escapeHtml(project.type)}</p>
-              <span class="project-number" aria-hidden="true">0${index + 1}</span>
-            </div>
             <h3>${escapeHtml(project.name)}</h3>
+            <p class="project-kicker">${escapeHtml(project.type)}</p>
           </div>
           <div class="project-body">
-            ${renderLanguageBadges(project.languages)}
             <p>${escapeHtml(project.description)}</p>
-            ${renderLinks(project.links)}
+            ${renderStackLine(project.languages)}
           </div>
+          ${renderLinks(project.links)}
         </article>
       `
     )
@@ -364,7 +313,7 @@ const renderBlogIndexHtml = () => `
     ${renderBlogNav()}
     <header class="blog-masthead">
       <p class="eyebrow">Writing</p>
-      <h1 id="blog-heading">Notes from<br>the build.</h1>
+      <h1 id="blog-heading">Notes from the build</h1>
       <p>Project write-ups, engineering decisions, and things I learned by making them work.</p>
     </header>
     <section class="post-index" aria-label="Published articles">
@@ -381,7 +330,7 @@ const renderBlogIndexHtml = () => `
                         <h2>${escapeHtml(post.title)}</h2>
                         <p class="post-summary">${escapeHtml(post.summary)}</p>
                         ${renderTagList(post.tags)}
-                        <span class="post-read-more">Read article <span aria-hidden="true">↗</span></span>
+                        <span class="post-read-more">Read article <span aria-hidden="true">→</span></span>
                       </div>
                       ${
                         post.coverImage
@@ -393,7 +342,7 @@ const renderBlogIndexHtml = () => `
                 `
               )
               .join("")
-          : `<div class="blog-empty"><p class="eyebrow">In progress</p><h2>The first note is being written.</h2><p>Check back soon for project write-ups and technical field notes.</p></div>`
+          : `<div class="blog-empty"><p class="eyebrow">In progress</p><h2>The first note is being written</h2><p>Check back soon for project write-ups and technical field notes.</p></div>`
       }
     </section>
     <footer class="blog-footer"><span>William Hanlon</span><span>Ely, UK</span></footer>
@@ -432,7 +381,7 @@ const renderBlogNotFoundHtml = () => `
     ${renderBlogNav("All writing", "/blog")}
     <div>
       <p class="eyebrow">404</p>
-      <h1>That note isn't here.</h1>
+      <h1>That note isn't here</h1>
       <p>It may have moved, or the address may be incomplete.</p>
       <a class="button-link primary-link" href="/blog">Browse all writing</a>
     </div>
@@ -493,15 +442,14 @@ const renderCardHtml = () => `
 
 export const renderAppHtml = () => `
   <main class="page-shell">
-    <header class="hero folio-page" id="intro" data-folio-section="intro">
-      <div class="hero-copy" data-scroll-reveal>
-        <p class="eyebrow">Portfolio</p>
-        <h1>${escapeHtml(siteData.name)}</h1>
+    <header class="hero" id="intro">
+      <div class="hero-copy">
         <p class="hero-context">
-          <span class="hero-stamp">${escapeHtml(siteData.context)}</span>
+          <span>${escapeHtml(siteData.context)}</span>
           <span class="hero-separator" aria-hidden="true">·</span>
           <span>${escapeHtml(siteData.location)}</span>
         </p>
+        <h1>${escapeHtml(siteData.name)}</h1>
         <p class="hero-intro">${escapeHtml(siteData.intro)}</p>
         <p class="hero-availability">${escapeHtml(siteData.availability)}</p>
         <div class="hero-actions">
@@ -510,13 +458,11 @@ export const renderAppHtml = () => `
           <a class="button-link social-link" href="${escapeHtml(siteData.contact.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinLogo}</a>
         </div>
         <div class="hero-tech" aria-label="Technologies I use or am interested in">
-          <div class="hero-tech-heading">
-            <p class="eyebrow">Technologies</p>
-          </div>
+          <p class="eyebrow">Tools I use</p>
           ${renderHeroTechnologies(heroTechnologies)}
         </div>
       </div>
-      <section class="hero-media" aria-label="Placement image carousel" data-scroll-reveal>
+      <section class="hero-media" aria-label="Placement image carousel">
         <div class="carousel-shell">
           <div class="carousel-viewport">
             ${renderCarouselSlides(siteData.carouselSlides)}
@@ -536,7 +482,7 @@ export const renderAppHtml = () => `
 
     ${renderFeaturedProject(siteData.featuredProject)}
 
-    <section class="overview-grid folio-page" id="overview" aria-label="Core experience summary" data-folio-section="overview">
+    <section class="overview-grid" id="overview" aria-label="Core experience summary">
       <article class="info-panel" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">${escapeHtml(siteData.placement.eyebrow)}</p>
@@ -556,7 +502,7 @@ export const renderAppHtml = () => `
 
     ${renderFeaturedProject(siteData.daysProject)}
 
-    <section class="overview-grid folio-page" id="capabilities" aria-label="Delivery and development summary" data-folio-section="capabilities">
+    <section class="overview-grid" id="capabilities" aria-label="Delivery and development summary">
       <article class="info-panel info-panel--delivery" data-scroll-reveal>
         <div class="section-heading compact">
           <p class="eyebrow">Delivery</p>
@@ -574,22 +520,21 @@ export const renderAppHtml = () => `
       </article>
     </section>
 
-    <section class="section-block sticky-section projects-scene folio-page" id="projects" aria-labelledby="projects-heading" data-scroll-progress data-folio-section="projects">
+    <section class="section-block sticky-section" id="projects" aria-labelledby="projects-heading">
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
         <p class="eyebrow">Projects</p>
         <h2 id="projects-heading">Other selected work</h2>
-        <p class="mobile-swipe-note">Swipe to browse</p>
       </div>
       <div class="project-list">
         ${renderProjects(siteData.projects)}
       </div>
     </section>
 
-    <section class="section-block contact-section sticky-section folio-page" id="contact" aria-labelledby="contact-heading" data-scroll-progress data-folio-section="contact">
+    <section class="section-block contact-section sticky-section" id="contact" aria-labelledby="contact-heading">
       <div class="section-heading section-header sticky-heading" data-scroll-reveal>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
-        <p class="section-note">Best first step: email me directly.</p>
+        <p class="section-note">Email is the quickest way to reach me</p>
       </div>
       <div class="contact-grid" data-scroll-reveal>
         <p class="contact-copy">If you'd like to talk about internships, junior roles, software, DevOps, sysadmin work, infrastructure or AI, email me.</p>

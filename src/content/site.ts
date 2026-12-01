@@ -70,7 +70,7 @@ export const siteData = {
       alt:
         "Will Hanlon standing with a mug in the Mission Global office in Dubai while colleagues work at nearby desks.",
       outcomeLabel: "Outcome",
-      outcomeHeadline: "Offered paid remote work after my WEX placement.",
+      outcomeHeadline: "Offered paid remote work after my WEX placement",
       caption:
         "That followed my redesign of part of Mission Global's internal project management system in Dubai.",
     },
@@ -79,15 +79,15 @@ export const siteData = {
       alt:
         "Will Hanlon working on a laptop connected to external monitors while building an event logistics interface during placement.",
       outcomeLabel: "Outcome",
-      outcomeHeadline: "Offered paid remote work after my WEX placement.",
+      outcomeHeadline: "Offered paid remote work after my WEX placement",
       caption:
         "That followed my redesign of part of Mission Global's internal project management system in Dubai.",
     },
   ] satisfies readonly CarouselSlide[],
   placement: {
-    eyebrow: "WORK EXPERIENCE",
+    eyebrow: "Work experience",
     company: "Mission Global",
-    displayCompany: "Mission Global - Dubai",
+    displayCompany: "Mission Global, Dubai",
     website: "https://mission-global.com",
     location: "Dubai",
     imageSrc: "/mission-global-image.jpeg",
@@ -106,7 +106,7 @@ export const siteData = {
   ],
   delivery: [
     "I have built CI/CD workflows with GitHub Actions.",
-    "I have built auto-deploying static sites to Cloudflare pages (like this site you're viewing!)",
+    "I have built auto-deploying static sites on Cloudflare Pages, including this one.",
     "I have experimented with GitOps and Kubernetes.",
   ],
   ai: [
@@ -117,7 +117,7 @@ export const siteData = {
   ],
   featuredProject: {
     id: "ihategcse",
-    eyebrow: "Premier project",
+    eyebrow: "Main project",
     name: "IHateGCSE",
     url: "https://ihategcse.com",
     languages: "TypeScript, Node.js, Docker, GitHub Actions",

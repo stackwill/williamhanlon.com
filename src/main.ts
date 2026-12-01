@@ -1,3 +1,6 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/newsreader";
 import "./styles.css";
 import { siteData } from "./content/site";
 import { getPageMetadata, renderCarouselOutcome, renderPageHtml } from "./render";
@@ -186,119 +189,46 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-const scrollProgressTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-progress]"));
 const scrollRevealTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
-const folioSectionTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-folio-section]"));
-let scrollEffectFrame: number | undefined;
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
-
-const setStaticScrollState = () => {
-  scrollProgressTargets.forEach((target) => {
-    target.style.setProperty("--scroll-progress", "0");
-    target.style.setProperty("--scroll-copy-y", "0px");
-    target.style.setProperty("--scroll-media-y", "0px");
-    target.style.setProperty("--scroll-section-y", "0px");
-  });
-
+// One short fade-and-rise per block, the first time it scrolls into view.
+if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
   scrollRevealTargets.forEach((target) => {
     target.dataset.inview = "true";
   });
-};
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target as HTMLElement;
+          target.dataset.inview = "true";
+          revealObserver.unobserve(target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -12% 0px" }
+  );
 
-const updateFolioState = (viewportHeight: number) => {
-  if (folioSectionTargets.length === 0) {
-    return;
-  }
+  scrollRevealTargets.forEach((target) => revealObserver.observe(target));
+}
 
-  let activeSection = folioSectionTargets[0];
-
-  folioSectionTargets.forEach((target) => {
-    const rect = target.getBoundingClientRect();
-
-    if (rect.top <= viewportHeight * 0.44 && rect.bottom > viewportHeight * 0.18) {
-      activeSection = target;
-    }
-  });
-
-  folioSectionTargets.forEach((target) => {
-    target.dataset.folioActive = String(target === activeSection);
-  });
-};
-
-const updateScrollEffects = () => {
-  scrollEffectFrame = undefined;
-
-  const viewportHeight = window.innerHeight || 1;
-  updateFolioState(viewportHeight);
-
-  if (reducedMotionQuery.matches) {
-    setStaticScrollState();
-    return;
-  }
-
-  scrollProgressTargets.forEach((target) => {
-    const rect = target.getBoundingClientRect();
-    const travel = Math.max(rect.height - viewportHeight * 0.6, viewportHeight * 0.8);
-    const progress = clamp(-rect.top / travel, 0, 1);
-    const lead = clamp((progress - 0.08) / 0.82, 0, 1);
-
-    target.style.setProperty("--scroll-progress", progress.toFixed(3));
-    target.style.setProperty("--scroll-copy-y", `${(-22 * lead).toFixed(1)}px`);
-    target.style.setProperty("--scroll-media-y", `${(34 * lead).toFixed(1)}px`);
-    target.style.setProperty("--scroll-section-y", `${(-16 * lead).toFixed(1)}px`);
-  });
-
-  scrollRevealTargets.forEach((target) => {
-    const rect = target.getBoundingClientRect();
-    const shouldShow = rect.top < viewportHeight * 0.82 && rect.bottom > viewportHeight * -0.2;
-    target.dataset.inview = String(shouldShow);
-
-    if (target.classList.contains("featured-project-copy") && shouldShow && target.dataset.glintPlayed !== "true") {
-      target.dataset.glintPlayed = "true";
-      target.dataset.glintActive = "true";
-    }
-  });
-};
-
-const requestScrollEffects = () => {
-  if (scrollEffectFrame !== undefined) {
-    return;
-  }
-
-  scrollEffectFrame = window.requestAnimationFrame(updateScrollEffects);
-};
-
-const handleMotionPreferenceChange = () => {
-  requestScrollEffects();
-
+reducedMotionQuery.addEventListener("change", () => {
   if (reducedMotionQuery.matches) {
     stopCarousel();
+    scrollRevealTargets.forEach((target) => {
+      target.dataset.inview = "true";
+    });
   } else {
     startCarousel();
   }
-};
+});
 
 const alignToCurrentHash = () => {
   const targetId = window.location.hash.slice(1);
-
-  if (!targetId) {
-    return;
-  }
-
-  const target = document.getElementById(targetId);
-
-  if (!target) {
-    return;
-  }
-
-  target.scrollIntoView({ block: "start", behavior: "auto" });
-  requestScrollEffects();
+  const target = targetId ? document.getElementById(targetId) : null;
+  target?.scrollIntoView({ block: "start", behavior: "auto" });
 };
 
-updateScrollEffects();
 alignToCurrentHash();
-window.addEventListener("scroll", requestScrollEffects, { passive: true });
-window.addEventListener("resize", requestScrollEffects);
 window.addEventListener("hashchange", alignToCurrentHash);
-reducedMotionQuery.addEventListener("change", handleMotionPreferenceChange);
