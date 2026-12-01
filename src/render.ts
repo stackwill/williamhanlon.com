@@ -468,7 +468,6 @@ export const renderAppHtml = () => `
         </div>
       </div>
       <section class="hero-media" aria-label="Placement image carousel">
-        <svg class="splash-squiggle" viewBox="0 0 160 24" aria-hidden="true" focusable="false"><path d="${squigglePath}" /></svg>
         <div class="carousel-shell">
           <div class="carousel-viewport">
             ${renderCarouselSlides(siteData.carouselSlides)}

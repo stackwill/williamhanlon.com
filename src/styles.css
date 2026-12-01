@@ -929,16 +929,6 @@ select {
   z-index: 1;
 }
 
-.splash-squiggle {
-  position: absolute;
-  right: 24px;
-  top: -28px;
-  width: 132px;
-  height: 20px;
-  overflow: visible;
-}
-
-.splash-squiggle path,
 .heading-squiggle path {
   fill: none;
   stroke: var(--ink-ember);
@@ -951,14 +941,6 @@ select {
   height: 20px;
   margin-top: 4px;
   overflow: visible;
-}
-
-@media (max-width: 42rem) {
-  .splash-squiggle {
-    right: 16px;
-    top: -24px;
-    width: 96px;
-  }
 }
 
 /* Lava lamp: fixed wax layer behind everything on the home page */
