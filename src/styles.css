@@ -939,6 +939,15 @@ select {
   pointer-events: none;
 }
 
+.lava-lamp--3d {
+  opacity: 0;
+  transition: opacity 1200ms var(--ease);
+}
+
+.lava-lamp--3d.is-ready {
+  opacity: 0.9;
+}
+
 body[data-route="home"] {
   isolation: isolate;
 }
