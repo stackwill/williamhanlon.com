@@ -3,6 +3,7 @@ import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/newsreader/opsz.css";
 import "./styles.css";
 import { siteData } from "./content/site";
+import { startLavaLamp } from "./lava";
 import { getPageMetadata, renderCarouselOutcome, renderPageHtml } from "./render";
 
 document.documentElement.classList.add("js");
@@ -19,6 +20,10 @@ const currentRoute = currentPath === "/card" ? "card" : currentPath === "/blog" 
 document.documentElement.dataset.route = currentRoute;
 document.body.dataset.route = currentRoute;
 app.innerHTML = renderPageHtml(currentPath);
+
+if (currentRoute === "home") {
+  startLavaLamp();
+}
 
 const metadata = getPageMetadata(currentPath);
 const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');

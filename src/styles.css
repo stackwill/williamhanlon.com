@@ -343,12 +343,10 @@ select {
 }
 
 .hero h1 {
-  margin-top: 12px;
-  font-family: var(--font-serif);
-  font-size: clamp(3.25rem, 8.4vw, 6.25rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
+  margin-top: 16px;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .hero-intro {
@@ -592,11 +590,9 @@ select {
 
 .featured-project-copy h2 {
   margin-top: 12px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 5.2vw, 4.25rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 
@@ -765,17 +761,15 @@ select {
 }
 
 .section-heading h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 3.6vw, 3rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .section-heading.compact h2 {
-  font-size: 30px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .panel-copy,
@@ -935,54 +929,6 @@ select {
   z-index: 1;
 }
 
-.splash {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.splash-shape {
-  position: absolute;
-  overflow: visible;
-  mix-blend-mode: multiply;
-}
-
-.splash-shape path {
-  fill: var(--tone);
-}
-
-.splash-shape[data-tone="ochre"] { --tone: var(--ink-ochre); }
-.splash-shape[data-tone="coral"] { --tone: var(--ink-coral); }
-.splash-shape[data-tone="sage"] { --tone: var(--ink-sage); }
-.splash-shape[data-tone="sky"] { --tone: var(--ink-sky); }
-
-/* Hero: ochre peeks from the top left, sage from the right edge, a coral
-   chip low on the left so the photo sits on a little pile of paper. */
-.splash-shape[data-slot="hero-1"] {
-  left: -64px;
-  top: -40px;
-  width: 280px;
-  height: 250px;
-  transform: rotate(-8deg);
-}
-
-.splash-shape[data-slot="hero-2"] {
-  right: -56px;
-  top: 38%;
-  width: 220px;
-  height: 260px;
-  transform: rotate(14deg);
-}
-
-.splash-shape[data-slot="hero-3"] {
-  left: -40px;
-  top: 52%;
-  width: 120px;
-  height: 104px;
-  transform: rotate(20deg);
-}
-
 .splash-squiggle {
   position: absolute;
   right: 24px;
@@ -1007,73 +953,26 @@ select {
   overflow: visible;
 }
 
-/* Projects: sheets anchored to the outer corners so they peek out around
-   the screenshots rather than through the gaps between them. */
-.splash-shape[data-slot="shots-1"] {
-  right: -72px;
-  top: -56px;
-  width: 300px;
-  height: 320px;
-  transform: rotate(-6deg);
-}
-
-.splash-shape[data-slot="shots-2"] {
-  left: -56px;
-  bottom: -48px;
-  width: 210px;
-  height: 180px;
-  transform: rotate(16deg);
-}
-
-.featured-project--media-left .splash-shape[data-slot="shots-1"] {
-  right: auto;
-  left: -72px;
-  transform: rotate(8deg);
-}
-
-.featured-project--media-left .splash-shape[data-slot="shots-2"] {
-  left: auto;
-  right: -56px;
-}
-
 @media (max-width: 42rem) {
-  .splash-shape[data-slot="hero-1"] {
-    left: -40px;
-    top: -24px;
-    width: 180px;
-    height: 160px;
-  }
-
-  .splash-shape[data-slot="hero-2"] {
-    right: -40px;
-    width: 140px;
-    height: 170px;
-  }
-
-  .splash-shape[data-slot="hero-3"] {
-    display: none;
-  }
-
   .splash-squiggle {
     right: 16px;
     top: -24px;
     width: 96px;
   }
+}
 
-  .splash-shape[data-slot="shots-1"] {
-    right: -24px;
-    top: -28px;
-    width: 180px;
-    height: 180px;
-  }
+/* Lava lamp: fixed wax layer behind everything on the home page */
+.lava-lamp {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
 
-  .featured-project--media-left .splash-shape[data-slot="shots-1"] {
-    left: -24px;
-  }
-
-  .splash-shape[data-slot="shots-2"] {
-    display: none;
-  }
+body[data-route="home"] {
+  isolation: isolate;
 }
 
 /* ---------- Lightbox ---------- */
