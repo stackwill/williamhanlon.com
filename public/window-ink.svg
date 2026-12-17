@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" fill="none" stroke="#284638" stroke-linecap="round" stroke-linejoin="round">
+ <title>Will’s sash window looking out over the hills</title>
+ <defs>
+  <clipPath id="glass">
+   <path d="m26 35 35-3v37H26Zm40-3 36-3-1 40H66ZM26 76l35 .5v43l-36-2Zm40 .5 35 .5-1 45-34-2Z"/>
+  </clipPath>
+  <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+   <path d="M1 0v4" stroke-width="1.2"/>
+  </pattern>
+ </defs>
+ <g clip-path="url(#glass)">
+  <path stroke-width="1.3" d="M13 60q17-2 29-7l8-1q14 2 22-4l6 1q14-7 35-7M19 67q12-8 37-6l12 1 44-13"/>
+  <path d="M25 59l12-1 9-3 11 1m12-5 10 1 11-4 8-2m-64 4 6-2h8m-3 1h8M76 40l8-2 11 1m-6-2 4-1h8"/>
+  <path fill="url(#shade)" stroke="none" d="M23 67q15-8 37-4t45-12v26H23Z"/>
+  <path d="M27 70q22-6 43 2l13 1 18-9 12-3M19 85q24-5 44-3t42-9M20 96q18-9 36-5t52-9" stroke-width="1.6"/>
+  <path d="m29 85 10-1m-2 2 11-2m-15 7 6 13m31-16 7 13m2-19 18 12m-46-3 3 9m37-14 9 5"/>
+  <path fill="#284638" stroke-width="1.6" d="M19 102q1-7 5-5l1-5q5-1 6 6 5-3 6 2l6 1q1-8 5-4 3-6 6 0 6-3 8 2l9-1q3-11 5-4 7-1 7 4 3-1 4-6 3 4 6 0 3-5 6-3l4 4 4-4 3 7-20 1q-34 13-71 5Z"/>
+  <path d="M23 109q21 1 44-3t41-7m-75 16 20-1m9-2 18-1 26-7m-6 9-18 3m-55-8 15 10m11-11 19 15"/>
+  <path d="M44 43q4 0 5 3 2-5 6-6m-18 2 3 2 3-4" stroke-width="1.6"/>
+ </g>
+ <g stroke-width="2.4">
+  <path d="m16 26-2 94 94 6 2-105M22 30l-2 88 83 5 2-98M26 33l-1 82m76-86-1 90M21 69h82m-81 7 81 1M61 32v37m5-38v38m-5 8v42m5-41v42"/>
+  <path d="M15 119 3 125l101 9 15-7-10-1M4 126l1 4 98 9 1-5m14-6v4l-15 7"/>
+ </g>
+ <path d="M12 37 9 112m9-48-1 50m95-78-1 73m-79 15 48 4m-57-56 79 1m-46-6 2-3 12-1v3" stroke-width="1.2"/>
+ <path fill="#fcf8ed" stroke-width="2.4" d="M9 17 116 5q3 3 2 13l-3 8-4 3q-21 3-38 3-13 0-22 3l-35 2-5-5-3-9Z"/>
+ <path d="m10 22 107-12M11 28q20-4 46-5l60-7M11 31q26-1 46-4t57-6M14 34q29 0 42-3t57-5M22 16q-2 11 4 20m1-20q0 13 4 20M49 14l1 12 3 8m1-21q-1 8 2 20M78 11q-2 14-1 21m6-22-2 21m23-23-2 15-3 7m9-22q0 11-4 21" stroke-width="1.1"/>
+ <path d="M113 34l2 33m-2 2 2-3 2 3-1 5h-3z" stroke-width="1.8"/>
+</svg>

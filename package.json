@@ -1,28 +1,7 @@
 {
-  "name": "new-portfolio",
+  "name": "williamhanlon-site",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
   "scripts": {
-    "generate:blog": "bun scripts/generate-blog.ts",
-    "predev": "BLOG_INCLUDE_DRAFTS=true bun run generate:blog",
-    "dev": "vite",
-    "build": "BLOG_INCLUDE_DRAFTS=false bun run generate:blog && tsc --noEmit && vite build && bun scripts/prerender.ts",
-    "build:preview": "BLOG_INCLUDE_DRAFTS=true bun run generate:blog && tsc --noEmit && vite build && bun scripts/prerender.ts",
-    "check": "tsc --noEmit",
-    "preview": "vite preview",
-    "preview:blog": "bun run build:preview && vite preview"
-  },
-  "devDependencies": {
-    "gray-matter": "^4.0.3",
-    "marked": "^18.0.11",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10"
-  },
-  "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0",
-    "@fontsource-variable/newsreader": "^5.3.0",
-    "simple-icons": "^16.39.0"
+    "build": "node build.mjs"
   }
 }
