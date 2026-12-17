@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="./doorway-2k.webp" media="(pointer:fine) and (min-width:800px) and (aspect-ratio > 2/3)" fetchpriority="high">
 <link rel="preload" as="image" href="./poster-portrait.webp" media="(max-aspect-ratio: 2/3)" fetchpriority="high">
 <link rel="preload" href="./fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=1zgg0mk6m42v5">
+<link rel="stylesheet" href="./style.css?v=2rg9685jyzh5d">
 <meta name="description" content="William Hanlon · I’m 17 and studying for my A levels. Walk around my room and explore my projects on the laptop.">
 <link rel="canonical" href="https://williamhanlon.com/">
 <meta property="og:type" content="website">
@@ -79,7 +79,7 @@
 </section>
 <div id="stage" inert>
 <p class="sr">I’m William Hanlon. I’m 17 and studying for my A levels. I worked with Codex to recreate my room in 3D from photos I took on my phone. Explore my projects on the laptop. I’m looking for a junior role or internship. Open my card to email me.</p>
-<canvas id="room" aria-label="Tab for controls. Walk with WASD. Press Space to use the laptop or stand up, C to email Will or M to mute." tabindex="0"></canvas>
+<canvas id="room" aria-label="Tab for controls. Walk with WASD or the arrow keys. Press Space to use the laptop or stand up, C to email Will or M to mute." tabindex="0"></canvas>
 <div id="hud">
 <nav class="glass shortcuts" aria-label="Portfolio">
 <button id="pocket" title="View projects" aria-label="View projects"><svg aria-hidden="true"><use href="#icon-phone"/></svg><span>Projects</span></button>
@@ -120,8 +120,8 @@
 <p>Fullscreen mouse look <b>Click or Enter</b></p>
 <p>Controls <b>Tab</b></p>
 <p>Release mouse <b>Esc</b></p>
-<p>Walk <b>W A S D</b></p>
-<p>Look around <b>Mouse or arrows</b></p>
+<p>Walk <b>W A S D or arrows</b></p>
+<p>Look around <b>Mouse or Shift + arrows</b></p>
 <p>Sit and use laptop <b>Space</b></p>
 <p>Stand up <b>Space or B</b></p>
 <p>Email Will <b>C</b></p>
@@ -149,7 +149,12 @@
  <span>Open to junior roles</span>
  <strong>Email Will <svg aria-hidden="true"><use href="#icon-click"/></svg></strong>
 </button>
-<div id="hint" role="status"></div>
+<div id="hint" aria-hidden="true">
+ <span>Walk around</span>
+ <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+ <span class="or">or</span>
+ <span class="keys arrows"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+</div>
 <div id="stick" class="mobile" aria-hidden="true"><div></div></div>
 <div id="aim" aria-hidden="true"></div>
 <button id="nearChair" class="prompt"><kbd>Space</kbd> Sit down</button>
@@ -213,7 +218,7 @@
   if(status.textContent!==message)status.textContent=message
  }
  progress(0)
- import('./app.js?v=3i4cs53ir0l3e').then(app=>app.start(progress)).catch(error=>{
+ import('./app.js?v=3gfcpbboe8khe').then(app=>app.start(progress)).catch(error=>{
   console.error(error)
   retry('The 3D room couldn’t load. You can still explore my projects.')
  }).finally(()=>{finished=true;clearTimeout(timer)})
