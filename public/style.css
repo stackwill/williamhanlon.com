@@ -366,6 +366,7 @@ dialog::backdrop{background:#191811a3;backdrop-filter:blur(4px)}
 @keyframes hit{from{transform:scale(.34)}to{transform:scale(1.9);opacity:0}}
 #weatherTag{color:#255146;font-weight:600}
 #weatherTag:is(:hover,.targeted){background:#fffdf6;text-decoration:underline}
+body:has(#handset[open]) #hud{display:none}
 #handset{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:transparent;overflow:hidden}
 #handset::backdrop{background:#100f0b18;backdrop-filter:none}
 #handset button,#remoteStatus{position:absolute;left:50%;transform:translate(-50%,-50%)}
