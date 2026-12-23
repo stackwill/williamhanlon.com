@@ -403,8 +403,31 @@ body:has(#handset[open]) #hud{display:none}
 #makingBack:disabled{opacity:.4;cursor:default}
 .making :is(#hud,#hint,#stick,#aim,#nearChair,#tvMail,#weatherTag){display:none!important}
 .clean :is(#making,#join){display:none}
-@media(max-width:730px){#making{padding:18px 18px 12px}#making h2{font-size:32px}#making p{font-size:14px;margin:8px 0 10px}#join span{top:30%}}
-@media(max-height:480px){#making p{min-height:0}#makingSteps{display:none}}
+/* On a phone, keep the panel short and put the steps between Back and Next. */
+@media(max-width:760px),(max-height:550px){
+ #join span{top:32%;translate:calc((.5 - var(--at,1))*56px) 0}
+ #making.glass{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:14px 14px 12px}
+ #making[hidden]{display:none}
+ #making>div:first-of-type{grid-column:1/-1;padding:0 4px}
+ #making h2{font-size:28px}
+ #making p{font-size:14px;line-height:1.42;margin:6px 0 8px;min-height:4.26em}
+ #makingClose{top:4px;right:4px}
+ .makingMove{display:contents}
+ .makingMove label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .makingMove button{min-width:62px}
+ #makingBack{grid-area:2/1;background:#ffffff1c}
+ #makingSteps{grid-area:2/2}
+ #makingNext{grid-area:2/3}
+ #makingSteps button{min-width:0;border-top:0;position:relative}
+ #makingSteps button:before{content:"";position:absolute;inset:20px 0;border-radius:2px;background:#ffffff4d}
+ #makingSteps [aria-current=step]:before{background:#f0a15c}
+ #makingSteps i{display:none}
+}
+@media(max-width:760px) and (min-height:551px){#making{width:auto;right:var(--right)}}
+@media(max-height:550px){
+ #making{width:min(292px,42vw)}
+ #making p{min-height:7.1em}
+}
 #loading .poster img{view-transition-name:room}
 #enter kbd svg{display:block;width:14px;height:14px;stroke-width:2}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

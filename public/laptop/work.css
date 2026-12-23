@@ -1385,9 +1385,23 @@ html:has(dialog[open]) { overflow: hidden; }
   .index a span { display: none; }
   .index b { display: inline-block; }
   .index b::first-letter { text-transform: uppercase; }
-  .layer-view { aspect-ratio: 1 / 1; max-height: none; }
-  .layer-view img { object-position: 62% 50%; }
-  .layer-steps button { padding: 0 2px; min-height: 44px; font-size: 13.5px; }
-  .layers figcaption p { min-height: 4.4em; }
+  /* Keep the picture, its steps and the note on one screen. */
+  .room-intro { gap: 10px; }
+  .room-intro h2 { margin-top: 8px; font-size: 2.25rem; }
+  .layers { margin-top: 16px; }
+  .layer-view { aspect-ratio: 4 / 3; max-height: max(200px, calc(100svh - var(--rail) - 330px)); }
+  .layer-view img { object-position: 60% 60%; }
+  .layers figcaption { gap: 10px; margin-top: 10px; }
+  .layer-steps { gap: 0; }
+  .layer-steps button { flex: 1 1 auto; padding: 0 4px; min-height: 44px; font-size: clamp(12.5px, 3.6vw, 14px); }
+  .layers figcaption p { min-height: 4.35em; }
+}
+/* A phone on its side: picture on the left, everything that controls it on the right. */
+@media (max-height: 30rem) and (min-width: 34rem) {
+  .layers { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .layer-view { aspect-ratio: 16 / 10; max-height: calc(100svh - var(--rail) - 28px); }
+  .layers figcaption { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 0; }
+  .layer-steps button { flex: 1 1 auto; padding: 0 4px; min-height: 44px; font-size: 13px; }
+  .layers figcaption p { min-height: 4.35em; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
