@@ -378,3 +378,36 @@ body:has(#handset[open]) #hud{display:none}
 #handset #returnRemote:hover{background:#403e39}
 #remoteStatus{top:9%;max-width:95vw;white-space:normal;text-align:center}
 #remoteStatus:empty{display:none}
+
+/* Taking the room apart. The join is drawn over the canvas at the shader's wipe. */
+@view-transition{navigation:auto}
+#join{position:fixed;inset:0 auto 0 0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:1}
+#join:before{content:"";position:absolute;inset:0 21px;background:#fff9ec;box-shadow:0 0 14px #0006}
+#join span{position:absolute;top:42%;left:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--cream);color:var(--ink);box-shadow:0 2px 14px #0005;transition:transform .2s var(--ease)}
+#join:hover span{transform:scale(1.1)}
+#making{z-index:2;left:var(--left);right:auto;bottom:var(--bottom);width:min(440px,100vw - var(--left) - var(--right));padding:22px 24px 18px;background:rgba(24,28,24,.9)}
+#making h2{margin:0;font:400 38px/1 "EB Garamond",serif;letter-spacing:-.03em;padding-right:36px}
+#making p{margin:10px 0 16px;font-size:15px;line-height:1.5;font-weight:400;color:#efe7d9;min-height:4.5em;text-wrap:pretty}
+#makingClose{position:absolute;top:8px;right:8px;width:44px;height:44px}
+#makingSteps{position:static;padding:0;gap:4px}
+#makingSteps button{flex:1;min-width:0;height:44px;border-radius:0;border-top:2px solid #ffffff40}
+#makingSteps button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#makingSteps i{font:500 13px "Geist Variable",sans-serif;color:inherit}
+#makingSteps [aria-current=step]{border-color:#f0a15c;color:#ffc48c}
+.makingMove{display:flex;align-items:center;gap:8px;margin-top:6px}
+.makingMove label{flex:1}
+.makingMove input{margin:0;height:44px}
+.makingMove button{min-height:44px;padding:0 14px;font-size:14px}
+#makingNext{background:var(--cream);color:var(--ink)}
+#makingNext:hover{background:#fff}
+#makingBack:disabled{opacity:.4;cursor:default}
+.making :is(#hud,#hint,#stick,#aim,#nearChair,#tvMail,#weatherTag){display:none!important}
+.clean :is(#making,#join){display:none}
+@media(max-width:730px){#making{padding:18px 18px 12px}#making h2{font-size:32px}#making p{font-size:14px;margin:8px 0 10px}#join span{top:30%}}
+@media(max-height:480px){#making p{min-height:0}#makingSteps{display:none}}
+#loading .poster img{view-transition-name:room}
+#enter kbd svg{display:block;width:14px;height:14px;stroke-width:2}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Third choice on the welcome screen, quieter than the two buttons above it. */
+#tour{margin:10px 0 0;padding:9px 0;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:17px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#ffffff80;transition:text-decoration-color .15s}
+#tour:hover{text-decoration-color:currentColor}

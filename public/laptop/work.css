@@ -1345,3 +1345,49 @@ html:has(dialog[open]) { overflow: hidden; }
   :root { --rail: 44px; }
   .featured-project, .hero { padding-block: 14px; }
 }
+
+@view-transition { navigation: auto; }
+.index b { font-weight: inherit; }
+/* This room, taken apart. The picture is the widest thing on the page. */
+.room-project { scroll-margin-top: 0; padding-top: clamp(22px, 3vw, 48px); }
+.room-intro { display: grid; gap: 16px; }
+.room-intro h2 { margin-top: 12px; font-size: clamp(2.5rem, 5.1vw, 4.25rem); line-height: 1.02; letter-spacing: -.035em; }
+.room-intro .featured-project-summary { margin: 0; max-width: 32ch; }
+.layers { margin-top: clamp(20px, 2.6vw, 36px); }
+.layer-view {
+  position: relative; isolation: isolate; overflow: hidden; width: 100%;
+  aspect-ratio: 16 / 8.6; max-height: max(320px, calc(100svh - var(--rail) - 290px));
+  border-radius: var(--r-panel); background: #14130f; box-shadow: var(--shadow-md);
+  view-transition-name: room;
+}
+.layer-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.layer-join { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--surface); opacity: 0; box-shadow: 0 0 20px #0009; }
+.layers figcaption { display: grid; gap: 16px 28px; align-items: center; margin-top: 16px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+.layer-steps { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.layer-steps button {
+  flex: 1; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: none;
+  color: var(--text-2); font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.layer-steps button:hover { background: var(--raised); color: var(--text); }
+.layer-steps button:active { transform: scale(.97); }
+.layer-steps [aria-pressed="true"], .layer-steps [aria-pressed="true"]:hover { background: var(--text); color: var(--surface); }
+.room-story { display: grid; gap: 28px 48px; margin-top: clamp(36px, 4.4vw, 64px); }
+.room-story h3 { font-size: 18px; letter-spacing: -.01em; }
+.room-story p { margin-top: 6px; max-width: 42ch; color: var(--text-2); line-height: 1.6; }
+#ihategcse [data-shot="2"] img { object-position: left bottom; }
+@media (min-width: 50rem) {
+  .room-intro { grid-template-columns: 1fr minmax(0, 32ch); align-items: end; }
+  .layers figcaption { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .room-story { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .index a span { display: none; }
+  .index b { display: inline-block; }
+  .index b::first-letter { text-transform: uppercase; }
+  .layer-view { aspect-ratio: 1 / 1; max-height: none; }
+  .layer-view img { object-position: 62% 50%; }
+  .layer-steps button { padding: 0 2px; min-height: 44px; font-size: 13.5px; }
+  .layers figcaption p { min-height: 4.4em; }
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

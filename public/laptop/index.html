@@ -30,7 +30,7 @@
   <nav class="index" aria-label="Portfolio">
     <div>
       <a class="wordmark" href="#intro">William Hanlon</a>
-      <a data-page href="#intro">About</a><a data-page href="#ihategcse">IHateGCSE</a><a data-page href="#days">Days</a><a data-page href="#projects">More<span>&nbsp;work</span></a><a data-page href="#contact">Contact</a>
+      <a data-page href="#intro">About</a><a data-page href="#room"><span>This&nbsp;</span><b>room</b></a><a data-page href="#ihategcse">IHateGCSE</a><a data-page href="#days">Days</a><a data-page href="#projects">More<span>&nbsp;work</span></a><a data-page href="#contact">Contact</a>
     </div>
   </nav>
   <main class="page-shell" id="main" tabindex="-1">
@@ -121,16 +121,51 @@
               <span class="carousel-status-value">1/2</span>
             </p>
           </div>
-          <div class="carousel-outcome-host">
+          <div class="carousel-outcome-host"><div data-outcome>
     <div class="carousel-outcome">
       <p class="carousel-outcome-kicker">Outcome</p>
-      <p class="carousel-outcome-headline">Offered paid remote work after my WEX placement</p>
+      <p class="carousel-outcome-headline">Offered paid remote work after my placement</p>
       <p class="carousel-outcome-detail">That followed my redesign of part of <a class="inline-link" href="https://mission-global.com" target="_blank" rel="noopener noreferrer">Mission Global</a>&#39;s internal project management system in Dubai.</p>
     </div>
-  </div>
+  </div><div data-outcome hidden>
+    <div class="carousel-outcome">
+      <p class="carousel-outcome-kicker">On placement</p>
+      <p class="carousel-outcome-headline">An interface for event logistics</p>
+      <p class="carousel-outcome-detail">I built this at <a class="inline-link" href="https://mission-global.com" target="_blank" rel="noopener noreferrer">Mission Global</a> during the same placement.</p>
+    </div>
+  </div></div>
         </div>
       </section>
     </header>
+
+
+  <section class="section-block room-project" id="room" aria-labelledby="room-heading" data-tone="ochre">
+    <div class="room-intro">
+      <div>
+        <p class="eyebrow">You can walk around it</p>
+        <h2 id="room-heading">This room</h2>
+      </div>
+      <p class="featured-project-summary">I photographed my bedroom on my phone and rebuilt it in 3D. Take it apart to see how the light works.</p>
+    </div>
+    <figure class="layers">
+      <div class="layer-view">
+        <img src="./media/room/mesh-small.webp" srcset="./media/room/mesh-small.webp 800w, ./media/room/mesh.webp 1600w" sizes="(max-width: 48rem) 94vw, 82rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Mesh view of the same bedroom."><img src="./media/room/sun-small.webp" srcset="./media/room/sun-small.webp 800w, ./media/room/sun.webp 1600w" sizes="(max-width: 48rem) 94vw, 82rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Sunlight view of the same bedroom."><img src="./media/room/bounce-small.webp" srcset="./media/room/bounce-small.webp 800w, ./media/room/bounce.webp 1600w" sizes="(max-width: 48rem) 94vw, 82rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Bounce view of the same bedroom."><img src="./media/room/clay-small.webp" srcset="./media/room/clay-small.webp 800w, ./media/room/clay.webp 1600w" sizes="(max-width: 48rem) 94vw, 82rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Clay view of the same bedroom."><img src="./media/room/finished-small.webp" srcset="./media/room/finished-small.webp 800w, ./media/room/finished.webp 1600w" sizes="(max-width: 48rem) 94vw, 82rem" width="1600" height="1000" loading="lazy" decoding="async" alt="The finished 3D bedroom from the doorway, with a drum kit, oak dresser and two sash windows.">
+        <span class="layer-join" aria-hidden="true"></span>
+      </div>
+      <figcaption>
+        <div class="layer-steps" role="group" aria-label="Take the picture apart">
+          <button type="button" aria-pressed="false">Mesh</button><button type="button" aria-pressed="false">Sunlight</button><button type="button" aria-pressed="false">Bounce</button><button type="button" aria-pressed="false">Clay</button><button type="button" aria-pressed="true">Finished</button>
+        </div>
+        <p aria-live="polite" data-notes="[&quot;More than half a million triangles. Code builds the furniture. A cloth simulation draped the bedding.&quot;,&quot;Only the light that comes straight from the sun, worked out live as you walk.&quot;,&quot;Light that has already hit something else, traced in advance and stored in the mesh.&quot;,&quot;All of the light on plain grey clay, before any materials.&quot;,&quot;Wood, fabric, reflections and glare go on last.&quot;]">Wood, fabric, reflections and glare go on last.</p>
+        <a class="button-link primary-link" id="walk" href="../?made">Take it apart in 3D</a>
+      </figcaption>
+    </figure>
+    <div class="room-story">
+      <div><h3>How it was made</h3><p>I took the photos and directed the work. Codex wrote the code. The hills are made up.</p></div>
+      <div><h3>The light</h3><p>A custom path tracer follows 73,728 paths from every baked point, through up to eight bounces.</p></div>
+      <div><h3>What went wrong</h3><p>Dark corners showed rings like a contour map, so the light is now stored eight times more finely.</p></div>
+    </div>
+  </section>
 
 
   <section data-tone="coral" class="section-block featured-project" id="ihategcse" aria-labelledby="ihategcse-heading" >
@@ -211,31 +246,6 @@
                 <button
                   class="featured-screenshot-button"
                   type="button"
-                  aria-label="Open Subject library with imported papers and exam countdown. full screen"
-                  data-lightbox-src="./media/followthescheme-home.png"
-                  data-lightbox-alt="IHateGCSE homepage showing the subject library and GCSE paper counts."
-                  data-lightbox-caption="Subject library with imported papers and exam countdown."
-                >
-                  <img
-                    src="./media/followthescheme-home.png"
-                    alt="IHateGCSE homepage showing the subject library and GCSE paper counts."
-                    width="1440" height="1050"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span class="featured-screenshot-zoom" aria-hidden="true">
-  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-  </svg>
-</span>
-                </button>
-                <figcaption>Subject library with imported papers and exam countdown.</figcaption>
-              </figure>
-
-              <figure class="featured-screenshot" data-shot="2">
-                <button
-                  class="featured-screenshot-button"
-                  type="button"
                   aria-label="Open Question groups with cropped paper images and answer inputs. full screen"
                   data-lightbox-src="./media/followthescheme-subject.png"
                   data-lightbox-alt="IHateGCSE answer page showing a Computer Science question group with answer fields."
@@ -245,7 +255,7 @@
                     src="./media/followthescheme-subject.png"
                     alt="IHateGCSE answer page showing a Computer Science question group with answer fields."
                     width="1440" height="1050"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <span class="featured-screenshot-zoom" aria-hidden="true">
@@ -257,7 +267,7 @@
                 <figcaption>Question groups with cropped paper images and answer inputs.</figcaption>
               </figure>
 
-              <figure class="featured-screenshot" data-shot="3">
+              <figure class="featured-screenshot" data-shot="2">
                 <button
                   class="featured-screenshot-button"
                   type="button"
@@ -280,6 +290,31 @@
 </span>
                 </button>
                 <figcaption>Biology practice with an answer marked against the official mark scheme.</figcaption>
+              </figure>
+
+              <figure class="featured-screenshot" data-shot="3">
+                <button
+                  class="featured-screenshot-button"
+                  type="button"
+                  aria-label="Open Subject library with imported papers and exam countdown. full screen"
+                  data-lightbox-src="./media/followthescheme-home.png"
+                  data-lightbox-alt="IHateGCSE homepage showing the subject library and GCSE paper counts."
+                  data-lightbox-caption="Subject library with imported papers and exam countdown."
+                >
+                  <img
+                    src="./media/followthescheme-home.png"
+                    alt="IHateGCSE homepage showing the subject library and GCSE paper counts."
+                    width="1440" height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="featured-screenshot-zoom" aria-hidden="true">
+  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+</span>
+                </button>
+                <figcaption>Subject library with imported papers and exam countdown.</figcaption>
               </figure>
 
       </div>
@@ -421,7 +456,7 @@
             <p class="project-kicker">Full stack web application</p>
           </div>
           <div class="project-body">
-            <p>A project inspired by copyparty but designed for file conversions, supporting over 150 file types locally in a single dependency-light Python script.</p>
+            <p>Converts more than 150 file types on your own machine, from a single Python script. Inspired by copyparty.</p>
             <p class="stack-line"><span class="visually-hidden">Built with </span><span>Python</span></p>
           </div>
           <ul class="project-links">
@@ -439,7 +474,7 @@
             <p class="project-kicker">CLI tool</p>
           </div>
           <div class="project-body">
-            <p>A Rust-based text editor with a Lua plugin engine.</p>
+            <p>A terminal text editor written in Rust, with plugins written in Lua.</p>
             <p class="stack-line"><span class="visually-hidden">Built with </span><span>Rust</span><span class="stack-sep" aria-hidden="true">/</span><span>Lua</span></p>
           </div>
           <ul class="project-links">
@@ -457,7 +492,7 @@
             <p class="project-kicker">General purpose program</p>
           </div>
           <div class="project-body">
-            <p>A voice dictation tool using Groq&#39;s OpenWhisper API for fast dictation, with Linux integration to start on boot.</p>
+            <p>Voice dictation for Linux. It sends speech to Whisper on Groq and starts with the computer.</p>
             <p class="stack-line"><span class="visually-hidden">Built with </span><span>Python</span></p>
           </div>
           <ul class="project-links">
@@ -475,54 +510,12 @@
             <p class="project-kicker">CLI tool</p>
           </div>
           <div class="project-body">
-            <p>A TUI for editing config files using crossterm and ratatui.</p>
+            <p>A terminal interface for editing config files, built with ratatui.</p>
             <p class="stack-line"><span class="visually-hidden">Built with </span><span>Rust</span></p>
           </div>
           <ul class="project-links">
         <li>
           <a class="inline-link" href="https://github.com/stackwill/tweak" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </li>
-      </ul>
-        </article>
-
-        <article class="project-item">
-          <div class="project-meta">
-            <h3>older portfolio website</h3>
-            <p class="project-kicker">Website</p>
-          </div>
-          <div class="project-body">
-            <p>An earlier portfolio site that is still useful as a reference point for previous work.</p>
-            <p class="stack-line"><span class="visually-hidden">Built with </span><span>TypeScript</span></p>
-          </div>
-          <ul class="project-links">
-        <li>
-          <a class="inline-link" href="https://w1.lol" target="_blank" rel="noopener noreferrer">
-            Website
-          </a>
-        </li>
-
-        <li>
-          <a class="inline-link" href="https://github.com/stackwill/portfolio-os" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </li>
-      </ul>
-        </article>
-
-        <article class="project-item">
-          <div class="project-meta">
-            <h3>pow</h3>
-            <p class="project-kicker">CLI tool</p>
-          </div>
-          <div class="project-body">
-            <p>An older Go project in a similar area to later editor work.</p>
-            <p class="stack-line"><span class="visually-hidden">Built with </span><span>Go</span></p>
-          </div>
-          <ul class="project-links">
-        <li>
-          <a class="inline-link" href="https://github.com/stackwill/pow" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         </li>
